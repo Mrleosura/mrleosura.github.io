@@ -24,7 +24,7 @@ Open to **Lead Software Engineer** roles in Addis Ababa (Hybrid / Remote).
 
 ## Tech
 
-Static site (HTML + CSS), served by GitHub Pages from the `main` branch.
+Static site (HTML + CSS + JavaScript), served by GitHub Pages from the `main` branch.
 
 ## License
 

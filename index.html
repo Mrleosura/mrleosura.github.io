@@ -1,81 +1,151 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Surafel Yosef (MrLeo) — Full Stack Developer based in Addis Ababa. React, Next.js, Node.js, Python, REST APIs. Open to Lead Software Engineer roles.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Surafel Yosef — Full Stack Developer</title>
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<div class="bg-glow"></div>
-<header class="hero">
-  <div class="hero-inner">
-    <img class="avatar" src="profile.jpg" alt="Surafel Yosef">
-    <p class="handle">@MrLeo</p>
-    <h1>Surafel Yosef</h1>
-    <p class="typing"><span id="typed"></span><span class="cursor">|</span></p>
-    <p class="intro">Building scalable web apps — frontend, backend, APIs, databases and AI-powered features. Clean architecture, reliable products, shipped with care.</p>
-    <p><span class="badge">● Open to Lead Software Engineer roles</span></p>
-    <nav>
-      <a href="https://github.com/Mrleosura">GitHub</a>
-      <a href="https://www.youtube.com/@MrLeosura">YouTube</a>
-      <a href="https://x.com/sura_1921">X</a>
-      <a href="mailto:mrleo.et@gmail.com">Email</a>
-    </nav>
-  </div>
-</header>
+<meta name="description" content="Portfolio of Surafel Yosef (Mrleosura), full stack developer and CEO of VEXAMIA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F4EFE3;--ink:#141310;--red:#D93A22;--blue:#2247C5;--green:#0E7A4F;--gold:#E8A812;--violet:#6735B0}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{background:var(--paper);color:var(--ink);font-family:Archivo,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:radial-gradient(#14131033 1px,transparent 1.4px);background-size:9px 9px;z-index:1}
+::selection{background:var(--red);color:#fff}
+#loader{position:fixed;inset:0;background:var(--ink);color:var(--paper);z-index:99;display:grid;place-items:center;transition:transform .8s cubic-bezier(.8,0,.2,1)}
+#loader.done{transform:translateY(-101%)}#loader b{font-size:clamp(28px,6vw,72px);letter-spacing:-.04em}#loader span{font-family:"Space Mono";color:var(--gold)}
+header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;mix-blend-mode:difference;color:#fff}
+.logo{font-weight:900;letter-spacing:-.03em}.logo i{color:var(--gold);font-style:normal}
+nav{display:flex;gap:18px;font-family:"Space Mono";font-size:12px;text-transform:uppercase}nav a{color:#fff;text-decoration:none}nav a:hover{color:var(--gold)}
+#rail{position:fixed;right:14px;top:50%;transform:translateY(-50%) rotate(90deg);z-index:50;font-family:"Space Mono";font-size:11px;letter-spacing:.2em;white-space:nowrap}
+main{position:relative;z-index:2}section{padding:110px 6vw;position:relative}
+.mono{font-family:"Space Mono";text-transform:uppercase;letter-spacing:.18em;font-size:12px}
+.reg{position:absolute;font-family:"Space Mono";opacity:.5}.reg.tl{top:18px;left:18px}.reg.tr{top:18px;right:18px}
+h1,h2{letter-spacing:-.05em;line-height:.9;text-transform:uppercase}
+.hero{min-height:100vh;padding-top:120px;transition:background .8s}.book{transform:perspective(1400px) rotateX(2deg)}.page.flip{animation:flip .65s cubic-bezier(.2,.7,.3,1)}@keyframes flip{0%{transform:rotateY(0)}45%{transform:rotateY(-72deg) scale(.98)}100%{transform:rotateY(0)}}.stickers{display:flex;flex-wrap:wrap;gap:14px;padding:54px 6vw}.stickers span{border:2px solid var(--ink);border-radius:999px;padding:12px 22px;font-weight:900;text-transform:uppercase}.shelf{display:flex;height:340px;border:2px solid var(--ink);overflow:hidden}.spine2{flex:1;transition:flex .5s;padding:22px 12px;color:#fff;overflow:hidden}.spine2:hover{flex:3.2}.spine2 b{writing-mode:vertical-rl;font-size:28px;text-transform:uppercase;white-space:nowrap}.preview{position:fixed;width:220px;height:150px;z-index:60;display:none;place-items:center;color:#fff;font-size:72px;font-weight:900;pointer-events:none;border:2px solid #fff}.hero h1{font-size:clamp(52px,11vw,168px);font-weight:900}
+.hero h1 em{font-family:Fraunces,serif;font-weight:400;text-transform:none;color:var(--red)}
+.book{margin-top:44px;display:grid;grid-template-columns:1fr 1fr;background:#fffdf6;border:2px solid var(--ink);box-shadow:14px 14px 0 var(--ink);min-height:460px;cursor:pointer;position:relative;overflow:hidden}
+.book:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;background:var(--ink);opacity:.25;z-index:3}
+.page{padding:42px;transition:background .7s}.page.left{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.page h3{font-size:clamp(34px,5vw,72px);line-height:.92;letter-spacing:-.04em;text-transform:uppercase}
+.page p{font-family:Fraunces,serif;font-size:20px;line-height:1.45;max-width:42ch}
+.plate{display:grid;place-items:center;font-size:clamp(90px,14vw,210px);font-weight:900;color:#fff;position:relative;transition:background .7s}
+.plate:after{content:attr(data-no);position:absolute;bottom:16px;right:20px;font-family:"Space Mono";font-size:13px}
+.ticks{display:flex;gap:6px;margin-top:18px}.tick{height:6px;flex:1;background:#14131033}.tick.on{background:var(--red)}
+.counter{font-family:"Space Mono";margin-top:10px;font-size:12px}
+.manifesto h2{font-size:clamp(40px,7vw,104px)}.manifesto h2 em{font-family:Fraunces,serif;font-weight:400;text-transform:none;color:var(--blue)}
+.band{height:340px;background:linear-gradient(120deg,var(--ink) 0 40%,var(--violet) 40% 65%,var(--red) 65%);display:grid;place-items:center;color:#fff;overflow:hidden;position:relative;z-index:2}
+.band b{font-size:clamp(44px,9vw,130px);letter-spacing:-.05em;text-transform:uppercase}
+.marquee{background:var(--ink);color:var(--paper);overflow:hidden;padding:18px 0;transform:rotate(-1.2deg) scale(1.03);position:relative;z-index:2}
+.marquee div{display:flex;gap:34px;white-space:nowrap;font-weight:900;font-size:34px;text-transform:uppercase;animation:scroll 18s linear infinite;width:max-content}
+@keyframes scroll{to{transform:translateX(-50%)}}
+.sticker{display:inline-block;background:var(--gold);border:2px solid var(--ink);border-radius:999px;padding:6px 14px;font-family:"Space Mono";font-size:12px;transform:rotate(-3deg)}
+.work{display:grid;grid-template-columns:repeat(2,1fr);gap:34px}
+.card{border:2px solid var(--ink);background:#fffdf6;box-shadow:10px 10px 0 var(--ink);transition:transform .35s}
+.card:nth-child(even){transform:translateY(56px)}.card:hover{transform:translate(-4px,-4px) rotate(-.5deg)}
+.card .art{height:300px;display:grid;place-items:center;color:#fff;font-size:110px;font-weight:900}
+.card .body{padding:26px}.card h3{font-size:34px;text-transform:uppercase;letter-spacing:-.03em}.card p{font-family:Fraunces,serif;font-size:18px;margin-top:10px;line-height:1.45}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.tag{border:1.5px solid currentColor;border-radius:999px;padding:4px 11px;font-family:"Space Mono";font-size:11px}
+.feature{background:var(--ink);color:var(--paper)}.feature h2{font-size:clamp(42px,8vw,118px)}.feature p{font-family:Fraunces,serif;font-size:22px;max-width:62ch;margin-top:22px;line-height:1.5}
+.unmask{height:70vh;display:grid;place-items:center;background:var(--blue);color:#fff;text-align:center;position:relative;z-index:2}
+.unmask h2{font-size:clamp(48px,10vw,150px)}
+.index{background:var(--ink);color:var(--paper);padding-left:0;padding-right:0}
+.index h2,.index>.mono{margin-left:6vw}
+.row{display:grid;grid-template-columns:80px 1fr auto;gap:20px;align-items:center;padding:26px 6vw;border-top:1px solid #ffffff33;position:relative;isolation:isolate;text-decoration:none;color:inherit}
+.row:before{content:"";position:absolute;inset:0;background:var(--c,var(--red));transform:scaleY(0);transform-origin:bottom;transition:transform .4s;z-index:-1}
+.row:hover:before{transform:scaleY(1)}.row b{font-size:clamp(26px,4.5vw,56px);text-transform:uppercase;letter-spacing:-.03em}
+.sheet{position:sticky;top:90px;border:2px solid var(--ink);padding:38px;min-height:300px;margin-bottom:26px}
+.sheet h3{font-size:clamp(32px,5vw,64px);text-transform:uppercase}.sheet p{font-family:Fraunces,serif;font-size:20px;margin-top:12px;max-width:55ch}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stat b{font-size:clamp(48px,8vw,110px);display:block;letter-spacing:-.05em}
+.services .svc div{border-top:2px solid var(--ink);padding:28px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.services b{font-size:clamp(28px,5vw,58px);text-transform:uppercase}
+form{font-family:Fraunces,serif;font-size:clamp(24px,4vw,44px);line-height:1.5}
+input,select{background:transparent;border:0;border-bottom:3px solid var(--red);font:inherit;color:var(--red);max-width:90%}
+button{background:var(--ink);color:var(--paper);border:0;padding:16px 30px;font-family:"Space Mono";text-transform:uppercase;cursor:pointer;margin-top:28px}
+button:hover{background:var(--red)}
+.spine{border:2px solid var(--ink);margin-bottom:12px;background:#fffdf6}
+.spine summary{padding:20px 24px;font-weight:900;text-transform:uppercase;font-size:22px;cursor:pointer;list-style:none}
+.spine p{padding:0 24px 24px;font-family:Fraunces,serif;font-size:18px}
+footer{background:var(--ink);color:var(--paper);padding:80px 6vw 30px;position:relative;z-index:2;overflow:hidden}
+footer .giant{font-size:clamp(64px,15vw,240px);font-weight:900;letter-spacing:-.06em;line-height:.85;text-transform:uppercase}
+footer a{color:var(--gold)}
+.reveal{opacity:0;transform:translateY(36px);transition:.8s}.reveal.in{opacity:1;transform:none}
+@media(max-width:760px){nav{display:none}#rail{display:none}.book,.work,.stats{grid-template-columns:1fr}.card:nth-child(even){transform:none}.book:before{display:none}section{padding:80px 6vw}.row{grid-template-columns:44px 1fr auto}.plate{min-height:240px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="loader"><div><span>MRLEOSURA · PORTFOLIO</span><br><b>Surafel Yosef</b></div></div>
+<header><div class="logo">SURAFEL<i>.</i>YOSEF</div><nav><a href="#work">Work</a><a href="#about">About</a><a href="#services">Services</a><a href="#contact">Contact</a></nav><div class="mono">Addis Ababa, ET</div></header>
+<div id="rail"><span id="ch">CH.01 — HERO</span> · <span id="pct">0%</span></div>
 <main>
-  <section class="stats reveal">
-    <div class="stat"><strong>20</strong><span>Skills on LinkedIn</span></div>
-    <div class="stat"><strong>Full&nbsp;Stack</strong><span>Frontend · Backend · APIs · DBs</span></div>
-    <div class="stat"><strong>Addis&nbsp;Ababa</strong><span>Hybrid · Remote · On-site</span></div>
-  </section>
-
-  <section id="about" class="reveal">
-    <h2>About</h2>
-    <p>Hi, I'm Surafel — a full stack developer based in Addis Ababa. I work across the whole stack: React and Next.js on the frontend, Node.js / Express and Python on the backend, and databases and APIs in between, plus desktop applications. I focus on clean architecture, scalable systems and shipping reliable products, and I'm open to Lead Software Engineer roles.</p>
-  </section>
-
-  <section id="skills" class="reveal">
-    <h2>Skills</h2>
-    <div class="skill-group">
-      <h3>Frontend</h3>
-      <div class="pills"><span>React</span><span>Next.js</span><span>JavaScript</span><span>HTML</span><span>CSS</span><span>Responsive Design</span><span>UI/UX</span><span>WordPress</span></div>
-    </div>
-    <div class="skill-group">
-      <h3>Backend</h3>
-      <div class="pills"><span>Node.js</span><span>Express</span><span>Python</span><span>Java</span><span>C#</span><span>PHP</span><span>REST APIs</span></div>
-    </div>
-    <div class="skill-group">
-      <h3>Data &amp; Platforms</h3>
-      <div class="pills"><span>MongoDB</span><span>Database Administration</span><span>Desktop Applications</span><span>Git</span><span>GitHub</span><span>GitHub Pages</span><span>AI-assisted Development</span></div>
-    </div>
-  </section>
-
-  <section id="projects" class="reveal">
-    <h2>Projects</h2>
-    <div class="project-card">
-      <h3>🌐 Portfolio Website</h3>
-      <p>This website — designed and built by me, deployed with GitHub Pages.</p>
-      <a class="btn" href="https://mrleosura.github.io/">Visit live site →</a>
-    </div>
-    <p class="muted">More projects coming soon.</p>
-  </section>
-
-  <section id="contact" class="reveal">
-    <h2>Let's build something</h2>
-    <p>Open to Lead Software Engineer roles in Addis Ababa (Hybrid / Remote).</p>
-    <div class="contact-links">
-      <a class="btn primary" href="mailto:mrleo.et@gmail.com">Email me</a>
-      <a class="btn" href="https://github.com/Mrleosura">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/mr-sura-1b6a0a320/">LinkedIn</a>
-    </div>
-  </section>
+<section class="hero" data-ch="CH.01 — HERO"><span class="reg tl">+</span><span class="reg tr">+</span>
+<p class="mono">Full Stack Developer · CEO of VEXAMIA</p>
+<h1>Code,<br><em>printed</em><br>bold.</h1>
+<div class="book" id="book" title="Click or drag to flip">
+<div class="page left" id="pLeft"><p class="mono" id="pCat">Selected project</p><div><h3 id="pTitle"></h3><p id="pDesc" style="margin-top:16px"></p></div><p class="mono">Click / drag to flip →</p></div>
+<div class="page plate" id="pPlate"></div>
+</div><div class="ticks" id="ticks"></div><p class="counter" id="counter"></p></section>
+<section class="manifesto reveal" data-ch="CH.02 — MANIFESTO"><p class="mono">Manifesto</p>
+<h2>I build <em>amazing</em> products — frontend, backend, database, desktop.</h2>
+<p style="font-family:Fraunces,serif;font-size:21px;margin-top:24px;max-width:60ch">Trained in Full Stack Development and database administration. I work in any language the project needs — and I finish what I start, properly.</p></section>
+<div class="band"><b>Mrleosura</b></div>
+<div class="marquee"><div id="mq"></div></div><div class="stickers"><span style="background:#FFE800;transform:rotate(-3deg)">Full Stack</span><span style="background:#FF48B0;color:#fff;transform:rotate(2deg)">VEXAMIA</span><span style="background:#00A95C;color:#fff;transform:rotate(-2deg)">Addis Ababa</span><span style="background:#0078BF;color:#fff;transform:rotate(3deg)">Open to work</span><span style="background:#FF8B3D;transform:rotate(-1deg)">Desktop + Web</span></div>
+<section id="work" data-ch="CH.03 — SELECTED WORK"><p class="mono">Selected work <span class="sticker">plates 01–04</span></p>
+<h2 style="font-size:clamp(44px,8vw,110px);margin:18px 0 50px">The plates</h2>
+<div class="work" id="cards"></div></section>
+<section class="feature reveal" data-ch="CH.04 — IN DETAIL"><p class="mono" style="color:var(--gold)">In detail</p>
+<h2>Misrak Polytechnic College</h2>
+<p>A smart-campus project for Misrak Polytechnic College in Addis Ababa — public website, departments and programs, admissions pathways, student records, learning, finance and portals, designed as one connected system for trainees, trainers and college teams.</p>
+<div class="tags"><span class="tag">Next.js</span><span class="tag">NestJS</span><span class="tag">PostgreSQL</span><span class="tag">Expo</span></div></section>
+<div class="unmask"><div><p class="mono">10 departments · 29 standards</p><h2>Built for<br>impact</h2></div></div>
+<section class="index" data-ch="CH.05 — INDEX"><p class="mono">Index of skills</p><h2 style="font-size:clamp(40px,7vw,90px);margin:14px 0 36px">Everything, listed</h2><div id="rows"></div></section>
+<section id="about" class="reveal" data-ch="CH.06 — STUDIO"><p class="mono">Studio / About</p>
+<h2 style="font-size:clamp(40px,7vw,96px);margin:16px 0 24px">One developer.<br>Every layer.</h2>
+<p style="font-family:Fraunces,serif;font-size:21px;max-width:62ch;line-height:1.55">I'm Surafel Yosef — Mrleosura online, CEO of the multi-category brand VEXAMIA. My work lives on GitHub, finished polished work moves to the brand, and every project is judged by what people can actually see and use.</p></section>
+<section data-ch="CH.07 — PROCESS"><p class="mono">Process — proof sheets</p><div id="sheets" style="margin-top:36px"></div></section>
+<section data-ch="CH.08 — NUMBERS"><div class="stats" id="stats"></div></section>
+<section id="services" class="services" data-ch="CH.09 — SERVICES"><p class="mono">Services</p><div class="svc" id="svc" style="margin-top:30px"></div></section>
+<section id="contact" data-ch="CH.10 — CONTACT"><p class="mono">Write to me</p>
+<form id="form" style="margin-top:30px">Hello Surafel, my name is <input required placeholder="your name"> and I need <select><option>a website</option><option>a web app</option><option>a desktop app</option><option>something amazing</option></select>. Reach me at <input required type="email" placeholder="you@email.com">.<br><button>Send via email →</button></form></section>
+<section data-ch="CH.11 — COLOPHON"><p class="mono">Colophon — the shelf</p><div class="shelf" id="shelf" style="margin:30px 0"></div><div id="spines"></div></section><div class="preview" id="preview"></div>
 </main>
-<footer>
-  <p>© <span id="year">2026</span> Surafel Yosef (MrLeo) — Addis Ababa, Ethiopia</p>
-</footer>
-<script src="script.js"></script>
-</body>
-</html>
+<footer><p class="mono">Surafel Yosef · Mrleosura · VEXAMIA</p><div class="giant">Surafel<br>Yosef</div>
+<p style="margin-top:26px;font-family:'Space Mono';font-size:13px"><a href="mailto:mrleo.et@gmail.com">mrleo.et@gmail.com</a> · <a href="https://github.com/Mrleosura">GitHub</a> · <a href="https://www.linkedin.com/in/mr-sura-1b6a0a320/">LinkedIn</a> · <a href="https://www.youtube.com/@MrLeosura">YouTube</a> · <a href="https://x.com/sura_1921">X</a></p>
+<p class="mono" style="margin-top:18px;opacity:.6">© 2026 Surafel Yosef — set in Archivo, Fraunces &amp; Space Mono</p></footer>
+<script>
+const projects=[
+{t:"MPTC Smart Campus",c:"College project · Addis Ababa",d:"Public website and smart-campus system for Misrak Polytechnic College — departments, admissions, records, learning and portals.",ink:"#2247C5",g:"M"},
+{t:"VEXAMIA",c:"Brand · CEO",d:"My multi-category brand — entertainment, AI automation, website services and social media management.",ink:"#6735B0",g:"V"},
+{t:"game_lag",c:"Desktop · Game OS",d:"A completed desktop gaming project, built and finished — updates only when needed.",ink:"#D93A22",g:"G"},
+{t:"This Portfolio",c:"GitHub Pages",d:"The book you are reading — an interactive portfolio, printed in ink on cream paper.",ink:"#0E7A4F",g:"S"}];
+let i=0,timer;const $=id=>document.getElementById(id);
+$("ticks").innerHTML=projects.map(()=>'<div class="tick"></div>').join("");
+function show(n){i=(n+projects.length)%projects.length;const p=projects[i];
+$("pTitle").textContent=p.t;$("pDesc").textContent=p.d;$("pCat").textContent=p.c;
+const pl=$("pPlate");pl.style.background=p.ink;pl.textContent=p.g;pl.dataset.no="PLATE 0"+(i+1);
+$("pLeft").style.background=p.ink+"14";
+[...$("ticks").children].forEach((t,k)=>t.classList.toggle("on",k===i));
+$("counter").textContent="0"+(i+1)+" / 0"+projects.length+" — auto-flipping, click to turn the page";
+document.querySelector(".hero").style.background=p.ink+"22";const bk=$("book");bk.classList.remove("flip");void bk.offsetWidth;$("pLeft").classList.add("flip");setTimeout(()=>$("pLeft").classList.remove("flip"),680);clearInterval(timer);timer=setInterval(()=>show(i+1),4200)}
+$("book").onclick=()=>show(i+1);
+let sx=null;$("book").addEventListener("pointerdown",e=>sx=e.clientX);
+$("book").addEventListener("pointerup",e=>{if(sx!==null&&Math.abs(e.clientX-sx)>50)show(i+(e.clientX<sx?1:-1));sx=null});
+show(0);
+const skills=["React","Next.js","Node.js","Python","Java","C#","PHP","MongoDB","PostgreSQL","TypeScript"];
+$("mq").innerHTML=skills.concat(skills).map(s=>"<span>"+s+" ✦</span>").join("");
+$("cards").innerHTML=projects.map(p=>`<article class="card reveal"><div class="art" style="background:${p.ink}">${p.g}</div><div class="body"><p class="mono">${p.c}</p><h3>${p.t}</h3><p>${p.d}</p></div></article>`).join("");
+const cols=["#D93A22","#2247C5","#0E7A4F","#E8A812","#6735B0"];
+$("rows").innerHTML=skills.map((s,k)=>`<a class="row" style="--c:${cols[k%5]}" href="#contact"><span class="mono">${String(k+1).padStart(2,"0")}</span><b>${s}</b><span>↗</span></a>`).join("");
+const steps=[["Research","Understand the project, the people and the easiest strong workflow — before writing code.","#F4EFE3"],["Design","Amazing, alive interfaces people can feel — motion, hierarchy and identity.","#FFE9A8"],["Build","Frontend, backend and database together, step by step, checked as it grows.","#D8E4FF"],["Prove","Test on real devices, fix honestly, and only call it done when it truly works.","#FFD9CF"]];
+$("sheets").innerHTML=steps.map((s,k)=>`<div class="sheet" style="background:${s[2]}"><p class="mono">Proof 0${k+1}</p><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+const stats=[[21,"skills on LinkedIn"],[10,"MPTC departments"],[29,"occupational standards"],[4,"featured projects"]];
+$("stats").innerHTML=stats.map(s=>`<div class="stat"><b data-n="${s[0]}">0</b><span class="mono">${s[1]}</span></div>`).join("");
+const svc=[["Websites","Fast, beautiful, interactive"],["Web apps","Full stack, end to end"],["Desktop apps","Tools that feel native"],["Databases","MongoDB & SQL, designed well"]];
+$("svc").innerHTML=svc.map(s=>`<div><b>${s[0]}</b><span class="mono">${s[1]}</span></div>`).join("");
+const faq=[["Who is Mrleosura?","Surafel Yosef — full stack developer, CEO of VEXAMIA, based in Addis Ababa, Ethiopia."],["What do you build?","Websites, web apps, desktop apps and databases — in React, Next.js, Node.js, Python, Java, C# and PHP."],["How do we start?","Email mrleo.et@gmail.com with your idea. We research the simplest strong route together, step by step."]];
+$("spines").innerHTML=faq.map(f=>`<details class="spine"><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join("");
+$("shelf").innerHTML=projects.concat(projects).map(p=>`<div class="spine2" style="background:${p.ink}"><b>${p.t}</b></div>`).join("");document.querySelectorAll(".row").forEach((r,k)=>{r.onmouseenter=e=>{const pv=$("preview");pv.style.display="grid";pv.style.background=cols[k%5];pv.textContent=skills[k][0]};r.onmousemove=e=>{const pv=$("preview");pv.style.left=(e.clientX+24)+"px";pv.style.top=(e.clientY-75)+"px"};r.onmouseleave=()=>$("preview").style.display="none"});$("form").onsubmit=e=>{e.preventDefault();location.href="mailto:mrleo.et@gmail.com?subject="+encodeURIComponent("Project inquiry")};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");
+e.target.querySelectorAll("[data-n]").forEach(b=>{let n=+b.dataset.n,c=0;let t=setInterval(()=>{b.textContent=++c;if(c>=n)clearInterval(t)},40)})}}),{threshold:.15});
+document.querySelectorAll(".reveal,#stats").forEach(el=>io.observe(el));
+addEventListener("scroll",()=>{const h=document.documentElement,p=Math.round(h.scrollTop/(h.scrollHeight-h.clientHeight)*100);
+$("pct").textContent=p+"%";let cur="CH.01 — HERO";document.querySelectorAll("[data-ch]").forEach(s=>{if(s.getBoundingClientRect().top<innerHeight/2)cur=s.dataset.ch});
+$("ch").textContent=cur},{passive:true});
+addEventListener("load",()=>setTimeout(()=>$("loader").classList.add("done"),500));
+setTimeout(()=>$("loader").classList.add("done"),1800);
+</script></body></html>

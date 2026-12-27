@@ -780,3 +780,35 @@ if(send&&send.parentElement&&!document.querySelector('.directEmail')){var box=do
 var busy=false;new MutationObserver(function(){if(busy)return;busy=true;setTimeout(function(){walk(document.body);busy=false;},60);}).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();
 </script>
+<script>
+/* Correction pass: exact selectors/casing from the live DOM */
+(function(){
+var REPO='https://github.com/Mrleosura/vexamia-windows-agent';
+function openRepo(e){e.preventDefault();e.stopPropagation();window.open(REPO,'_blank');}
+function setTexts(root,fn){var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n;while(n=w.nextNode()){var v=fn(n.nodeValue);if(v!==null&&v!==undefined)n.nodeValue=v;}}
+var facts=[['17','Entries in this edition'],['21','Skills on LinkedIn'],['85','AI agent tools built'],['16','Windows agent modules']];
+document.querySelectorAll('.fact').forEach(function(f,i){if(facts[i])f.innerHTML='<div class="statBig">'+facts[i][0]+'</div><div class="statLab">'+facts[i][1]+'</div>';});
+var proof=document.querySelectorAll('.proofBand span');
+if(proof[2])proof[2].innerHTML='<b>85</b> \u00b7 AI agent tools built';
+if(proof[3])proof[3].innerHTML='<b>16</b> \u00b7 Windows agent modules';
+document.querySelectorAll('.detail .spec div').forEach(function(d){if(/29/.test(d.textContent)&&/standards/i.test(d.textContent))d.innerHTML='<span>Builder</span><b>Surafel \u00b7 Full stack</b>';});
+var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+while(n=w.nextNode()){var p=n.parentElement;if(!p||/SCRIPT|STYLE/.test(p.tagName))continue;var v=n.nodeValue.replace(/all 16 entries/gi,'all 17 entries').replace(/16 entries/gi,'17 entries');if(v!==n.nodeValue)n.nodeValue=v;}
+document.querySelectorAll('[title],[aria-label]').forEach(function(e){['title','aria-label'].forEach(function(a){var v=e.getAttribute(a);if(v)e.setAttribute(a,v.replace(/all 16 entries/gi,'all 17 entries').replace(/16 entries/gi,'17 entries'));});});
+if(!document.getElementById('windows-agent')){var cards=document.querySelectorAll('.card');var src=cards[1]||cards[0];
+if(src){var card=src.cloneNode(true);card.id='windows-agent';card.removeAttribute('data-entry');card.classList.remove('reveal');card.style.opacity='1';card.style.transform='none';card.setAttribute('aria-label','VEXAMIA Windows Agent - view on GitHub');card.style.setProperty('--c','#0B7285');
+var tags=['Windows 10/11','85 tools','16 modules','Safety-gated'],ti=0;
+setTexts(card,function(t){var s=t.trim();if(/^plate/i.test(s))return'Plate 17 \u00b7 New';if(/^open case/i.test(s))return'View on GitHub \u2197';if(s.indexOf('#5E3A8C')>-1)return'Project \u00b7 Windows App \u00b7 AI Agent \u00b7 #0B7285';if(s==='VEXAMIA')return'VEXAMIA Windows Agent';if(s.length>45)return'Autonomous Windows 10/11 PC control center - diagnostics, safety-gated AI agent, 85 tools across 16 modules, with instant rollback.';if(['Brand','AI Automation','Web Services','Social Media'].indexOf(s)>-1)return tags[ti++]||s;if(s==='V')return'W';return null;});
+card.addEventListener('click',openRepo,true);src.parentElement.insertBefore(card,src.parentElement.firstChild);}}
+var rows=document.querySelectorAll('.row');var lastRow=rows[rows.length-1];
+if(lastRow&&lastRow.textContent.indexOf('Windows Agent')<0){var row=lastRow.cloneNode(true);row.removeAttribute('data-entry');row.style.setProperty('--c','#0B7285');
+setTexts(row,function(t){var s=t.trim();if(s==='16')return'17';if(s.indexOf('Interface & Motion')>-1)return'VEXAMIA Windows Agent';if(/^craft/i.test(s))return'Project \u00b7 Windows App \u00b7 AI Agent';if(s.indexOf('#E65100')>-1)return'#0B7285 \u2197';return null;});
+row.addEventListener('click',openRepo,true);lastRow.parentElement.appendChild(row);}
+var spines=document.querySelectorAll('.spine');var lastSpine=spines[spines.length-1];
+if(lastSpine&&lastSpine.textContent.indexOf('Windows Agent')<0){var sp=lastSpine.cloneNode(true);sp.removeAttribute('data-entry');sp.classList.remove('active');sp.setAttribute('aria-label','Spine 17 - VEXAMIA Windows Agent');sp.style.background='#0B7285';
+setTexts(sp,function(t){var s=t.trim();if(s==='16')return'17';if(s.indexOf('Interface & Motion')>-1)return'VEXAMIA Windows Agent';if(/^craft/i.test(s))return'Project \u00b7 Windows App \u00b7 AI Agent';if(s.length>45)return'Autonomous Windows 10/11 control center - safety-gated AI, 85 tools, instant rollback.';if(/^open case/i.test(s))return'View on GitHub \u2197';return null;});
+sp.addEventListener('click',openRepo,true);lastSpine.parentElement.appendChild(sp);}
+var send=document.querySelector('form .submit');
+if(send&&!document.querySelector('.directEmail')){var box=document.createElement('div');box.className='directEmail';box.innerHTML='<a href="mailto:mrleo.et@gmail.com?subject=Project%20for%20Surafel%20Yosef">EMAIL ME DIRECTLY \u2192 mrleo.et@gmail.com</a><span>or use the form - it opens your email app, addressed to me</span>';send.parentElement.insertBefore(box,send);}
+})();
+</script>

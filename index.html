@@ -1408,3 +1408,70 @@ new IntersectionObserver(es=>es.forEach(e=>{const on=e.isIntersecting&&!document
 document.addEventListener('visibilitychange',()=>{if(document.hidden){run=false;cancelAnimationFrame(raf)}});
 }catch(e){}}
 </script>
+
+<!-- SURAFEL v9: text overlap fixes desktop + mobile -->
+<style>
+html,body{overflow-x:clip}
+img,video,canvas{max-width:100%}
+h1,h2,h3,p,li,a,button,span{overflow-wrap:break-word}
+.fxWord{padding-bottom:.16em;margin-bottom:-.16em}
+main section{overflow:clip}
+main section>*{position:relative;z-index:2}
+.ghost{z-index:0!important;opacity:.55;pointer-events:none}
+header{gap:18px;padding-inline:clamp(14px,2.4vw,40px)}
+.logo{flex:none;white-space:nowrap}
+header nav{display:flex;gap:clamp(12px,2vw,34px);flex-wrap:nowrap;white-space:nowrap}
+.hero{padding-top:118px}
+.hero h1{max-width:11ch}
+.bookWrap{max-width:min(96vw,1240px);margin-inline:auto}
+.heroMeta{flex-wrap:wrap;gap:12px 22px;row-gap:10px}
+#fx3DBar{top:150px;right:78px}
+.fxSticker{font-size:11px;padding:8px 12px;z-index:6}
+#fxCubeWrap{left:2.5%;right:auto;bottom:2.5%;width:76px;height:76px;z-index:6}
+#fxCube i{font-size:34px}
+#fxHud{left:14px;bottom:14px;max-width:min(430px,64vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;padding:9px 14px}
+#fxDock{right:14px;bottom:92px}
+#fxDots{right:20px;top:40%}
+#fxLabel{margin:12px 0 0 16px}
+#fxToast{top:76px;max-width:min(680px,92vw);white-space:normal;text-align:center;line-height:1.5}
+#fxDeskHead{max-width:44%;background:rgba(23,21,18,.42);padding:14px 16px;border-radius:16px;text-shadow:0 3px 16px rgba(0,0,0,.6)}
+#fxDeskBar{max-width:50%}
+#fxTerm{bottom:86px}
+#fxPal,#fxHelp{padding-top:8vh}
+.card,article,.price,.jCard,.fact,.row{min-width:0}
+.card h3,article h3,.price h3,.jCard h3{overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.row{padding-right:76px}
+.row>*{min-width:0}
+.shelf{overflow-x:auto;overflow-y:hidden}
+.spine{overflow:hidden}
+.giant{overflow:hidden;max-width:100%}
+.marquee{overflow:hidden;max-width:100%}
+#case{max-height:100dvh;overflow:auto}
+footer a{overflow-wrap:anywhere}
+@media(max-height:780px){#fxDock{transform:scale(.84);transform-origin:bottom right}#fxDots{gap:10px;top:36%}}
+@media(max-width:1400px){header nav{gap:16px;font-size:11px}#fx3DBar{right:64px}}
+@media(max-width:1180px){header nav{display:none!important}.fxSticker{display:none}#fxCubeWrap{display:none}}
+@media(max-width:900px){#fxDots{display:none}#fxEcho{display:none}.row{padding-right:22px}#fxDeskHead{max-width:58%}#fxDeskBar{max-width:38%}}
+@media(max-width:760px){
+header{padding-inline:12px}.logo{font-size:15px!important;letter-spacing:.18em}
+.hero{padding-top:92px;padding-inline:16px}.hero h1{font-size:clamp(52px,15.5vw,92px)!important;line-height:.94}
+h2.big{font-size:clamp(40px,12.5vw,74px)!important;line-height:.98}
+main section{padding-inline:16px}
+#fx3DBar{top:128px;right:12px}#fx3DBar button{padding:6px 8px;font-size:9px}
+#fxHud{left:8px;bottom:8px;max-width:58vw;font-size:8.5px;padding:8px 10px;letter-spacing:.1em}
+#fxDock{right:8px;bottom:80px;transform:scale(.86);transform-origin:bottom right}
+#fxSpot,#fxLabel,.fxSticker,#fxCubeWrap{display:none!important}
+#fxToast{top:64px;font-size:10.5px;padding:10px 14px}
+#fxDeskStage{height:500px;min-height:380px;width:calc(100vw - 24px)}
+#fxDeskHead{left:12px;top:12px;max-width:66%;padding:10px 12px}#fxDeskHead b{font-size:24px}#fxDeskHead span{font-size:9px;letter-spacing:.18em}
+#fxDeskBar{top:auto;bottom:42px;right:10px;max-width:86%}
+#fxDeskHint{bottom:12px;font-size:8.5px;letter-spacing:.18em}
+#fxTerm{bottom:74px;width:calc(100vw - 20px);font-size:12px}
+#fxIntroName{font-size:14.5vw}#fxIntroSub{letter-spacing:.2em;text-align:center;padding-inline:16px}#fxIntroHint{width:92vw;text-align:center;line-height:1.8}
+.row{padding-right:14px}.row .rMeta,.row small{display:none}
+.giant{font-size:13.5vw!important}
+}
+@media(max-width:430px){#fxHud{max-width:50vw;font-size:7.5px}#fxDock{transform:scale(.76);bottom:72px}#fxDeskHint{display:none}#fxDeskBar{bottom:12px}.logo{font-size:13px!important}}
+</style>
+<script>(()=>{const pos=[['2%','21%'],['87%','17%'],['89%','58%'],['2%','60%']];document.querySelectorAll('.fxSticker').forEach((s,i)=>{if(pos[i]){s.style.left=pos[i][0];s.style.top=pos[i][1]}});const st=document.querySelector('.status');if(st&&innerWidth<900)st.style.display='none'})();</script>

@@ -1004,3 +1004,71 @@ document.querySelectorAll('.card,article,.price,.fact,.jCard').forEach((el,i)=>{
 addEventListener('pointerdown',e=>{tick(440);const r=document.createElement('span');r.className='fxRipple';r.style.borderColor=P[Math.floor(Math.random()*P.length)];document.body.appendChild(r);r.animate([{transform:'translate3d('+(e.clientX-9)+'px,'+(e.clientY-9)+'px,0) scale(.4)',opacity:1},{transform:'translate3d('+(e.clientX-9)+'px,'+(e.clientY-9)+'px,0) scale(6)',opacity:0}],{duration:650,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>r.remove();for(let i=0;i<8;i++){const s=document.createElement('span');s.className='fxSpark';s.style.background=P[i%P.length];document.body.appendChild(s);const a=i/8*6.283;s.animate([{transform:'translate3d('+e.clientX+'px,'+e.clientY+'px,0)',opacity:1},{transform:'translate3d('+(e.clientX+Math.cos(a)*64)+'px,'+(e.clientY+Math.sin(a)*64)+'px,0) scale(.2)',opacity:0}],{duration:560,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>s.remove()}});
 })();
 </script>
+
+<!-- SURAFEL ULTRA v4: Awwwards/Dennis/Brittany/Lenis patterns - split reveals, scrub fill, hover preview, chapter dots, curtain, trail -->
+<style>
+.fxWord{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.fxWord>span{display:inline-block;transform:translateY(115%) rotate(4deg);transition:transform .9s cubic-bezier(.16,.84,.24,1) var(--wd,0s)}
+.fxSplitIn .fxWord>span{transform:none}
+.manifesto p .fxFill{opacity:.16;transition:opacity .5s var(--fd,0s)}
+.manifesto.fxFilled p .fxFill{opacity:1}
+.art{overflow:hidden}.art img{will-change:transform}
+#fxEcho{position:absolute;left:50%;bottom:2%;transform:translate3d(-50%,0,0);z-index:0!important;font-family:"Fraunces",serif;font-weight:900;font-size:clamp(90px,17vw,300px);letter-spacing:.02em;line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(244,239,227,.28);pointer-events:none;white-space:nowrap}
+#fxPreview{position:fixed;top:0;left:0;z-index:390;width:300px;height:200px;border:3px solid #171512;border-radius:16px;pointer-events:none;opacity:0;overflow:hidden;box-shadow:14px 14px 0 rgba(23,21,18,.85);will-change:transform,opacity;transition:opacity .25s}
+#fxPreview.on{opacity:1}
+#fxPreview b{position:absolute;left:16px;bottom:14px;right:16px;color:#F4EFE3;font-family:"Fraunces",serif;font-size:28px;line-height:1;text-shadow:0 3px 18px rgba(0,0,0,.55)}
+#fxPreview i{position:absolute;top:12px;left:16px;color:#FFE800;font-family:"Space Mono",monospace;font-style:normal;font-size:12px;letter-spacing:.24em}
+#fxDots{position:fixed;right:22px;top:50%;transform:translateY(-50%);z-index:398;display:flex;flex-direction:column;gap:14px}
+#fxDots button{width:11px;height:11px;border-radius:50%;border:2px solid #171512;background:#F4EFE3;padding:0;cursor:pointer;position:relative;transition:transform .3s,background .3s}
+#fxDots button.on{background:#FF48B0;transform:scale(1.55)}
+#fxDots button::after{content:attr(data-l);position:absolute;right:20px;top:50%;transform:translateY(-50%) translateX(6px);background:#171512;color:#FFE800;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.2em;padding:5px 9px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;white-space:nowrap}
+#fxDots button:hover::after{opacity:1;transform:translateY(-50%)}
+#fxCurtain{position:fixed;inset:0;z-index:460;pointer-events:none;display:flex}
+#fxCurtain i{flex:1;transform:scaleY(0);transform-origin:top}
+#fxCount{position:absolute;right:4vw;bottom:3vh;font-family:"Fraunces",serif;font-weight:900;font-size:clamp(56px,9vw,130px);color:#FFE800;line-height:1}
+.fxTrail{position:fixed;top:0;left:0;z-index:397;width:9px;height:9px;border-radius:50%;pointer-events:none;will-change:transform,opacity}
+.openCase,.submit{background-image:linear-gradient(90deg,#FF48B0,#FF8B3D);background-size:0% 100%;background-repeat:no-repeat;transition:background-size .45s cubic-bezier(.2,.8,.2,1),transform .3s,color .3s}
+.openCase:hover,.submit:hover{background-size:100% 100%;color:#fff}
+@supports(animation-timeline:view()){.price{animation:fxStack linear both;animation-timeline:view();animation-range:exit 0% exit 90%}@keyframes fxStack{to{scale:.94;opacity:.75}}}
+.case.open{animation:fxCaseIn .65s cubic-bezier(.16,.84,.24,1)}
+@keyframes fxCaseIn{from{clip-path:circle(0% at var(--cx,50%) var(--cy,50%))}to{clip-path:circle(140% at var(--cx,50%) var(--cy,50%))}}
+.shelf{cursor:grab}.shelf:active{cursor:grabbing}
+@media(max-width:900px){#fxDots,#fxPreview{display:none}}
+@media(prefers-reduced-motion:reduce){.fxWord>span{transform:none;transition:none}.manifesto p .fxFill{opacity:1}#fxEcho,.fxTrail{display:none}.price{animation:none}}
+</style>
+<script>
+(()=>{const R=matchMedia('(prefers-reduced-motion: reduce)').matches,P=['#FF48B0','#FFE800','#0078BF','#00A95C','#FF8B3D','#5E3A8C'],$$=(s,c=document)=>[...c.querySelectorAll(s)],$=s=>document.querySelector(s);let mx=innerWidth/2,my=innerHeight/2;
+/* preloader counter (Dennis-style) */
+const loader=$('.loader');if(loader&&!R){const c=document.createElement('div');c.id='fxCount';c.textContent='0%';loader.appendChild(c);let n=0;const iv=setInterval(()=>{n=Math.min(100,n+Math.ceil(Math.random()*14));c.textContent=n+'%';if(n>=100||!document.body.contains(loader))clearInterval(iv)},90)}
+/* hero outline echo */
+const hero=$('.hero');if(hero&&!R){const echo=document.createElement('div');echo.id='fxEcho';echo.textContent='SURAFEL';hero.appendChild(echo);hero.addEventListener('pointermove',e=>{echo.style.transform='translate3d(calc(-50% + '+((e.clientX/innerWidth-.5)*-36)+'px),0,0)'},{passive:true})}
+/* split-word heading reveals (GSAP SplitText pattern, vanilla) */
+const split=el=>{const walk=node=>{[...node.childNodes].forEach(ch=>{if(ch.nodeType===3){const frag=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach(part=>{if(!part)return;if(/^\s+$/.test(part)){frag.appendChild(document.createTextNode(' '))}else{const w=document.createElement('span');w.className='fxWord';const s=document.createElement('span');s.textContent=part;w.appendChild(s);frag.appendChild(w)}});node.replaceChild(frag,ch)}else if(ch.nodeType===1&&!ch.classList.contains('fxWord'))walk(ch)})};walk(el);$$('.fxWord>span',el).forEach((s,i)=>s.style.setProperty('--wd',(i*.055)+'s'))};
+if(!R){$$('h2.big').forEach(split);const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('fxSplitIn');sio.unobserve(e.target)}}),{threshold:.35});$$('h2.big').forEach(h=>sio.observe(h))}
+/* manifesto scrub-fill words */
+const man=$('.manifesto');if(man&&!R){$$('p',man).forEach(p=>{p.innerHTML=p.textContent.trim().split(/\s+/).map((w,i)=>'<span class="fxFill" style="--fd:'+(i*.035)+'s">'+w+'</span>').join(' ')});new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){man.classList.add('fxFilled');o.disconnect()}}),{threshold:.3}).observe(man)}
+/* chapter dots (Brittany sticky-nav pattern) */
+const chapters=[['HOME','.hero'],['WORK','#work'],['INDEX','#index'],['JOURNAL','#journal'],['PLAY','#playground'],['SERVICES','#services'],['CONTACT','#contact']];
+const dots=document.createElement('div');dots.id='fxDots';document.body.appendChild(dots);
+chapters.forEach((c,i)=>{const b=document.createElement('button');b.dataset.l=c[0];b.setAttribute('aria-label',c[0]);b.style.background=i===0?'#FF48B0':'';b.onclick=()=>{const t=$(c[1]);if(t)t.scrollIntoView({behavior:R?'auto':'smooth'})};dots.appendChild(b)});
+const dio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=chapters.findIndex(c=>$(c[1])===e.target);$$('#fxDots button').forEach((b,n)=>b.classList.toggle('on',n===i))}}),{rootMargin:'-42% 0px -52% 0px'});
+chapters.forEach(c=>{const t=$(c[1]);if(t)dio.observe(t)});
+/* hover preview following cursor on index rows (Dennis list pattern) */
+const prev=document.createElement('div');prev.id='fxPreview';prev.innerHTML='<i></i><b></b>';document.body.appendChild(prev);
+let px=mx,py=my,prevOn=false,lastMx=mx;
+$$('.row').forEach((r,i)=>{r.addEventListener('pointerenter',e=>{prevOn=true;prev.style.background='linear-gradient(135deg,'+P[i%P.length]+','+P[(i+3)%P.length]+')';prev.querySelector('i').textContent='ENTRY '+String(i+1).padStart(2,'0')+' / 17';prev.querySelector('b').textContent=(r.querySelector('.rTitle,.rowTitle,h3')||r).textContent.replace(/\s+/g,' ').trim().slice(0,42);prev.classList.add('on')});r.addEventListener('pointerleave',()=>{prevOn=false;prev.classList.remove('on')})});
+/* image parallax + marquee velocity + preview follow: one on-demand frame */
+const arts=new Set();const aio=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?arts.add(e.target):arts.delete(e.target)),{rootMargin:'80px'});$$('.art img,.plate img').forEach(i=>aio.observe(i));
+const track=$('.marqueeTrack,.marquee-track');let pending=false,lastY=scrollY;
+function frame(){pending=false;const dy=scrollY-lastY;lastY=scrollY;if(!R){arts.forEach(img=>{const r=img.getBoundingClientRect();const p=(r.top+r.height/2-innerHeight/2)/innerHeight;img.style.transform='scale(1.16) translate3d(0,'+(p*-22)+'px,0)'});if(track&&track.getAnimations){const a=track.getAnimations()[0];if(a)a.playbackRate=Math.max(.4,Math.min(3.2,1+Math.abs(dy)*.035))}px+=(mx-px)*.14;py+=(my-py)*.14;const rot=Math.max(-9,Math.min(9,(mx-lastMx)*.45));lastMx=mx;prev.style.transform='translate3d('+(px+28)+'px,'+(py-100)+'px,0) rotate('+rot+'deg)';if(prevOn||Math.abs(dy)>0)schedule()}}
+function schedule(){if(!pending){pending=true;requestAnimationFrame(frame)}}
+let trailAt=0;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;if(prevOn)schedule();if(!R&&performance.now()-trailAt>46){trailAt=performance.now();const t=document.createElement('span');t.className='fxTrail';t.style.background=P[Math.floor(Math.random()*P.length)];document.body.appendChild(t);t.animate([{transform:'translate3d('+(mx-4)+'px,'+(my-4)+'px,0) scale(1)',opacity:.85},{transform:'translate3d('+(mx-4)+'px,'+(my+26)+'px,0) scale(.1)',opacity:0}],{duration:520,easing:'cubic-bezier(.2,.7,.2,1)'}).onfinish=()=>t.remove()}},{passive:true});
+addEventListener('scroll',schedule,{passive:true});schedule();
+/* ink curtain on chapter navigation */
+const curtain=document.createElement('div');curtain.id='fxCurtain';curtain.innerHTML=P.map(c=>'<i style="background:'+c+'"></i>').join('');document.body.appendChild(curtain);
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('nav a[href^="#"]');if(a&&!R){$$('#fxCurtain i').forEach((bar,i)=>bar.animate([{transform:'scaleY(0)',transformOrigin:'bottom'},{transform:'scaleY(1)',transformOrigin:'bottom',offset:.45},{transform:'scaleY(1)',transformOrigin:'top',offset:.55},{transform:'scaleY(0)',transformOrigin:'top'}],{duration:820,delay:i*55,easing:'cubic-bezier(.76,0,.24,1)'}))}const opener=e.target.closest&&e.target.closest('.row,.card,.spine,.openCase');if(opener){const cs=$('.case');if(cs){cs.style.setProperty('--cx',(e.clientX/innerWidth*100)+'%');cs.style.setProperty('--cy',(e.clientY/innerHeight*100)+'%')}}},true);
+/* drag shelf with momentum */
+const shelf=$('.shelf');if(shelf){let down=false,sx=0,sl=0,vel=0,lx=0;shelf.addEventListener('pointerdown',e=>{down=true;sx=lx=e.clientX;sl=shelf.scrollLeft;vel=0});addEventListener('pointermove',e=>{if(!down)return;vel=lx-e.clientX;lx=e.clientX;shelf.scrollLeft=sl-(e.clientX-sx)},{passive:true});addEventListener('pointerup',()=>{if(!down)return;down=false;let v=vel;const glide=()=>{if(Math.abs(v)<.4)return;shelf.scrollLeft+=v;v*=.94;requestAnimationFrame(glide)};glide()})}
+})();
+</script>

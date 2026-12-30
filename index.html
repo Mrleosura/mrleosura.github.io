@@ -1230,8 +1230,8 @@ $$('.card,article').forEach(el=>el.addEventListener('pointermove',e=>{const r=el
 <script>
 (()=>{const R=matchMedia('(prefers-reduced-motion: reduce)').matches,P=['#FF48B0','#FFE800','#0078BF','#00A95C','#FF8B3D','#5E3A8C'],hero=document.querySelector('.hero');if(!hero||R)return;
 /* draggable CSS 3D SURAFEL cube */
-const wrap=document.createElement('div');wrap.id='fxCubeWrap';wrap.title='Drag the 3D cube';const faces=[['S','#FF48B0','rotateY(0deg) translateZ(46px)'],['U','#0078BF','rotateY(90deg) translateZ(46px)'],['R','#00A95C','rotateY(180deg) translateZ(46px)'],['A','#FF8B3D','rotateY(-90deg) translateZ(46px)'],['F','#5E3A8C','rotateX(90deg) translateZ(46px)'],['E','#C2185B','rotateX(-90deg) translateZ(46px)']];
-wrap.innerHTML='<div id="fxCube">'+faces.map(f=>'<i style="background:'+f[1]+';transform:'+f[2]+'">'+f[0]+'</i>').join('')+'</div><div id="fxCubeHint">DRAG · 3D</div>';hero.appendChild(wrap);
+const wrap=document.createElement('div');wrap.id='fxCubeWrap';wrap.title='Drag the cube';const faces=[['S','#FF48B0','rotateY(0deg) translateZ(46px)'],['U','#0078BF','rotateY(90deg) translateZ(46px)'],['R','#00A95C','rotateY(180deg) translateZ(46px)'],['A','#FF8B3D','rotateY(-90deg) translateZ(46px)'],['F','#5E3A8C','rotateX(90deg) translateZ(46px)'],['E','#C2185B','rotateX(-90deg) translateZ(46px)']];
+wrap.innerHTML='<div id="fxCube">'+faces.map(f=>'<i style="background:'+f[1]+';transform:'+f[2]+'">'+f[0]+'</i>').join('')+'</div><div id="fxCubeHint">DRAG ME</div>';hero.appendChild(wrap);
 const cube=wrap.querySelector('#fxCube');let rx=-18,ry=32,vx=.35,vy=.55,down=false,lx=0,ly=0,cubeRun=true;
 wrap.addEventListener('pointerdown',e=>{down=true;lx=e.clientX;ly=e.clientY;wrap.setPointerCapture(e.pointerId)});
 wrap.addEventListener('pointermove',e=>{if(!down)return;vy=(e.clientX-lx)*.45;vx=-(e.clientY-ly)*.45;ry+=vy;rx+=vx;lx=e.clientX;ly=e.clientY});
@@ -1270,7 +1270,7 @@ for(let i=0;i<26;i++){const m=new THREE.Mesh(geos[i%geos.length],mat(P[i%6]));m.
 /* star points */
 const starGeo=new THREE.BufferGeometry();const pos=new Float32Array(420*3);for(let i=0;i<420;i++){pos[i*3]=-7+Math.random()*14;pos[i*3+1]=-3.6+Math.random()*7.2;pos[i*3+2]=-3.5+Math.random()*2}starGeo.setAttribute('position',new THREE.BufferAttribute(pos,3));const stars=new THREE.Points(starGeo,new THREE.PointsMaterial({color:0xF4EFE3,size:.045,transparent:true,opacity:.85}));scene.add(stars);
 let mode='MIX';const applyMode=()=>{groups.KNOT.visible=mode==='MIX'||mode==='KNOT';groups.GEM.visible=mode==='MIX'||mode==='GEM';groups.ORBIT.visible=mode==='MIX'||mode==='ORBIT';if(mode==='MIX'){knot.position.set(3.4,1.25,-.6);knot.scale.setScalar(.72);gem.position.set(1.7,-1.15,.4);gem.scale.setScalar(.62);orbit.position.set(4.15,-1.25,-.2);orbit.scale.setScalar(.66)}else{[knot,gem,orbit].forEach(g=>{g.position.set(2.9,.65,0);g.scale.setScalar(1.08)})}};applyMode();
-const bar=document.createElement('div');bar.id='fx3DBar';['MIX','KNOT','GEM','ORBIT'].forEach(m=>{const b=document.createElement('button');b.textContent='3D '+m;if(m===mode)b.className='on';b.onclick=()=>{mode=m;bar.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));applyMode()};bar.appendChild(b)});hero.appendChild(bar);
+const bar=document.createElement('div');bar.id='fx3DBar';['MIX','KNOT','GEM','ORBIT'].forEach(m=>{const b=document.createElement('button');b.textContent=m;if(m===mode)b.className='on';b.onclick=()=>{mode=m;bar.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));applyMode()};bar.appendChild(b)});hero.appendChild(bar);
 let mx=0,my=0,tx=0,ty=0;addEventListener('pointermove',e=>{tx=e.clientX/innerWidth-.5;ty=e.clientY/innerHeight-.5},{passive:true});
 const size=()=>{const w=hero.clientWidth,h=hero.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};size();addEventListener('resize',size,{passive:true});
 let run=false,raf=0;const clock=new THREE.Clock();
@@ -1311,8 +1311,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){run=false;
 const R=matchMedia('(prefers-reduced-motion: reduce)').matches,hero=document.querySelector('.hero');
 if(hero&&!R){try{
 const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-const stage=document.createElement('div');stage.id='fxDeskStage';stage.setAttribute('aria-label','Interactive 3D desk and laptop scene - drag to orbit');
-stage.innerHTML='<div id="fxDeskHead"><div id="fxDeskDot"></div><span>THE WORKING ROOM · 3D</span><b>SURAFEL\'S <em>DESK</em></b></div><div id="fxDeskBar"></div><div id="fxDeskHint">DRAG TO ORBIT · SCROLL ZOOM WITH CTRL</div>';
+const stage=document.createElement('div');stage.id='fxDeskStage';stage.setAttribute('aria-label','Interactive desk and laptop scene - drag to orbit');
+stage.innerHTML='<div id="fxDeskHead"><div id="fxDeskDot"></div><span>THE WORKING ROOM</span><b>SURAFEL\'S <em>DESK</em></b></div><div id="fxDeskBar"></div><div id="fxDeskHint">DRAG TO ORBIT · SCROLL ZOOM WITH CTRL</div>';
 const bookWrap=hero.querySelector('.bookWrap');if(bookWrap&&bookWrap.nextSibling)hero.insertBefore(stage,bookWrap.nextSibling);else hero.appendChild(stage);
 const canvas=document.createElement('canvas');canvas.id='fxDeskCanvas';stage.prepend(canvas);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setClearColor(0x000000,0);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;

@@ -1293,7 +1293,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){run=false;
 #fxDeskStage{position:relative;z-index:5;margin:34px auto 8px;width:min(1180px,94vw);height:min(560px,72vh);min-height:400px;border:3px solid #171512;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#241f3d 0%,#171512 72%);box-shadow:18px 18px 0 rgba(23,21,18,.85);cursor:grab;touch-action:pan-y}
 #fxDeskStage:active{cursor:grabbing}
 #fxDeskCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#fxDeskHead{position:absolute;left:20px;top:18px;z-index:3;color:#F4EFE3;pointer-events:none}
+#fxDeskHead{position:absolute;left:20px;top:18px;z-index:3;color:#171512;pointer-events:none}
 #fxDeskHead b{display:block;font-family:"Archivo",sans-serif;font-size:clamp(22px,3.4vw,40px);letter-spacing:-.01em;line-height:1}
 #fxDeskHead b em{color:#915EFF;font-style:normal}
 #fxDeskHead span{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;opacity:.85}
@@ -1303,7 +1303,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){run=false;
 #fxDeskBar button{background:rgba(23,21,18,.85);color:#F4EFE3;border:2px solid #F4EFE3;border-radius:999px;padding:7px 12px;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.16em;cursor:pointer;transition:transform .25s,background .25s,color .25s}
 #fxDeskBar button:hover{transform:translateY(-3px) scale(1.06)}
 #fxDeskBar button.on{background:#915EFF;color:#fff;border-color:#171512}
-#fxDeskHint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;color:rgba(244,239,227,.85);font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;pointer-events:none;white-space:nowrap}
+#fxDeskHint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;color:rgba(23,21,18,.78);font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;pointer-events:none;white-space:nowrap}
 @media(max-width:640px){#fxDeskStage{min-height:340px;height:58vh}#fxDeskHead{left:14px;top:12px}#fxDeskBar{top:auto;bottom:38px;right:10px}}
 @media(prefers-reduced-motion:reduce){#fxDeskStage{display:none}}
 </style>
@@ -1315,11 +1315,11 @@ const stage=document.createElement('div');stage.id='fxDeskStage';stage.setAttrib
 stage.innerHTML='<div id="fxDeskHead"><div id="fxDeskDot"></div><span>THE WORKING ROOM · 3D</span><b>SURAFEL\'S <em>DESK</em></b></div><div id="fxDeskBar"></div><div id="fxDeskHint">DRAG TO ORBIT · SCROLL ZOOM WITH CTRL</div>';
 const bookWrap=hero.querySelector('.bookWrap');if(bookWrap&&bookWrap.nextSibling)hero.insertBefore(stage,bookWrap.nextSibling);else hero.appendChild(stage);
 const canvas=document.createElement('canvas');canvas.id='fxDeskCanvas';stage.prepend(canvas);
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x171512,16,30);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setClearColor(0x000000,0);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xF4EFE3,20,38);
 const camera=new THREE.PerspectiveCamera(25,1,.1,100);camera.position.set(9,5.2,11);
 /* lighting pattern studied: hemisphere + point + shadow spot */
-scene.add(new THREE.HemisphereLight(0xffffff,0x332244,.95));
+scene.add(new THREE.HemisphereLight(0xffffff,0xF4EFE3,1.2));
 const spot=new THREE.SpotLight(0xffffff,320,40,.55,1,1.6);spot.position.set(-8,10,6);spot.castShadow=true;spot.shadow.mapSize.set(1024,1024);scene.add(spot);
 const point=new THREE.PointLight(0x915EFF,55,24);point.position.set(5,4,5);scene.add(point);
 const lampLight=new THREE.PointLight(0xFFD9A0,26,9);scene.add(lampLight);
@@ -1328,12 +1328,12 @@ const box=(w,h,d,c,x=0,y=0,z=0,o={})=>{const m=new THREE.Mesh(new THREE.BoxGeome
 const cyl=(rt,rb,h,c,x=0,y=0,z=0,seg=28,o={})=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),M(c,o));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;return m};
 const world=new THREE.Group();scene.add(world);
 /* floor + rug + wall */
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(34,22),M(0x241d18,{roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.55;floor.receiveShadow=true;world.add(floor);
-const rug=cyl(3.6,3.6,.05,0x5E3A8C,0,-2.5,.6,48);world.add(rug);
-const wall=box(15,8,.18,0x2b2440,0,1.4,-3.4,{roughness:.95});world.add(wall);
+const floor=new THREE.Mesh(new THREE.PlaneGeometry(34,22),M(0xE8DCC4,{roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.55;floor.receiveShadow=true;world.add(floor);
+const rug=cyl(3.6,3.6,.05,0xB79CED,0,-2.5,.6,48);world.add(rug);
+const wall=box(15,8,.18,0xEFE6D2,0,1.4,-3.4,{roughness:.95});wall.material.transparent=true;wall.material.opacity=.45;world.add(wall);
 for(let i=0;i<5;i++){const panel=box(2.2,5.6,.06,[0xFF48B0,0xFFE800,0x0078BF,0x00A95C,0xFF8B3D][i],-5.4+i*2.7,1.1,-3.28,{roughness:.8});panel.material.transparent=true;panel.material.opacity=.16;world.add(panel)}
 /* window with moon */
-const win=new THREE.Group();win.position.set(4.6,2.5,-3.25);win.add(box(2.5,3,.1,0x101828,0,0,0,{emissive:0x0a1a33}));win.add(box(2.7,.14,.16,0xF4EFE3,0,1.55,.03));win.add(box(2.7,.14,.16,0xF4EFE3,0,-1.55,.03));win.add(box(.14,3.2,.16,0xF4EFE3,-1.32,0,.03));win.add(box(.14,3.2,.16,0xF4EFE3,1.32,0,.03));win.add(box(.08,3,.12,0xF4EFE3,0,0,.04));const moon=new THREE.Mesh(new THREE.SphereGeometry(.34,28,28),M(0xFFE800,{emissive:0xaa8800}));moon.position.set(.62,.85,.18);win.add(moon);world.add(win);
+const win=new THREE.Group();win.position.set(4.6,2.5,-3.25);win.add(box(2.5,3,.1,0xBFE3F2,0,0,0,{emissive:0x7fb8d8}));win.add(box(2.7,.14,.16,0xF4EFE3,0,1.55,.03));win.add(box(2.7,.14,.16,0xF4EFE3,0,-1.55,.03));win.add(box(.14,3.2,.16,0xF4EFE3,-1.32,0,.03));win.add(box(.14,3.2,.16,0xF4EFE3,1.32,0,.03));win.add(box(.08,3,.12,0xF4EFE3,0,0,.04));const moon=new THREE.Mesh(new THREE.SphereGeometry(.34,28,28),M(0xFFE800,{emissive:0xaa8800}));moon.position.set(.62,.85,.18);win.add(moon);world.add(win);
 /* desk */
 const desk=new THREE.Group();world.add(desk);
 desk.add(box(7.6,.28,3.1,0x8a5a33,0,-.55,0,{roughness:.65}));desk.add(box(7.9,.12,3.35,0x6e4525,0,-.36,0));
@@ -1386,17 +1386,17 @@ chair.add(cyl(.09,.09,1.15,0x2b2f36,0,.62,0));for(let i=0;i<5;i++){const leg=box
 const cards=[];[['{ }','#FF48B0',-3.6,2.5,-1.4],['</>','#0078BF',3.9,2.9,-1.2],['17','#FFE800',.2,3.35,-2.1]].forEach(c=>{const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');g.fillStyle='rgba(20,18,28,.92)';g.beginPath();g.roundRect(8,8,240,240,34);g.fill();g.strokeStyle=c[1];g.lineWidth=10;g.stroke();g.fillStyle=c[1];g.font='900 104px monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(c[0],128,136);const tex=new THREE.CanvasTexture(cv);const m=new THREE.Mesh(new THREE.PlaneGeometry(1.05,1.05),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));m.position.set(c[2],c[3],c[4]);m.userData={y:c[3],o:Math.random()*6};world.add(m);cards.push(m)});
 world.position.y=.15;
 /* orbit: polar-locked like studied component, custom lightweight */
-let rotY=-.42,rotX=.16,tRotY=-.42,tRotX=.16,dist=13.5,tDist=13.5,down=false,lx=0,ly=0,velY=0,auto=true;
+let rotY=-.42,rotX=.16,tRotY=-.42,tRotX=.16,dist=13.5,tDist=13.5,down=false,lx=0,ly=0,velY=0,auto=true,hovering=false,lastMove=0;
 const views={ANGLE:[-.42,.16,13.5],FRONT:[0,.08,13],TOP:[-.25,.78,14.5],CLOSE:[-.18,.12,8.6]};
 const bar=stage.querySelector('#fxDeskBar');Object.keys(views).forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;if(i===0)b.className='on';b.onclick=e=>{e.stopPropagation();[tRotY,tRotX,tDist]=views[v];auto=false;bar.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};bar.appendChild(b)});
 const nightBtn=document.createElement('button');nightBtn.textContent='NIGHT';let night=false;nightBtn.onclick=e=>{e.stopPropagation();night=!night;nightBtn.classList.toggle('on',night);spot.intensity=night?90:320;point.intensity=night?90:55;lampLight.intensity=night?70:26;stage.style.background=night?'linear-gradient(180deg,#0b0918,#171512 75%)':''};bar.appendChild(nightBtn);
 stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;down=true;auto=false;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId)});
-stage.addEventListener('pointermove',e=>{if(!down)return;velY=(e.clientX-lx)*.005;tRotY+=velY;tRotX=Math.max(-.12,Math.min(.95,tRotX+(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY});
-stage.addEventListener('pointerup',()=>down=false);
+stage.addEventListener('pointermove',e=>{hovering=true;lastMove=performance.now();auto=false;if(!down)return;velY=(e.clientX-lx)*.005;tRotY+=velY;tRotX=Math.max(-.12,Math.min(.95,tRotX+(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY});
+stage.addEventListener('pointerup',()=>{down=false;lastMove=performance.now()});stage.addEventListener('pointerenter',()=>{hovering=true;lastMove=performance.now();auto=false});stage.addEventListener('pointerleave',()=>{hovering=false;down=false;lastMove=performance.now()});
 stage.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();tDist=Math.max(7.5,Math.min(18,tDist+e.deltaY*.012))}},{passive:false});
 const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<640?38:25;camera.updateProjectionMatrix();world.scale.setScalar(w<640?.78:1)};size();addEventListener('resize',size,{passive:true});
 let run=false,raf=0;const clock=new THREE.Clock();
-const step=()=>{if(!run)return;const t=clock.getElapsedTime();if(auto&&!down)tRotY=-.42+Math.sin(t*.22)*.3;if(!down&&Math.abs(velY)>.0004){tRotY+=velY;velY*=.94}
+const step=()=>{if(!run)return;const t=clock.getElapsedTime();if(!down&&!hovering&&performance.now()-lastMove>2600)auto=true;if(auto&&!down)tRotY+=.0035;if(!down&&Math.abs(velY)>.0004){tRotY+=velY;velY*=.94}
 rotY+=(tRotY-rotY)*.07;rotX+=(tRotX-rotX)*.07;dist+=(tDist-dist)*.08;
 camera.position.set(Math.sin(rotY)*Math.cos(rotX)*dist,Math.sin(rotX)*dist+1.1,Math.cos(rotY)*Math.cos(rotX)*dist);camera.lookAt(0,.15,0);
 lid.rotation.x=-.32+Math.sin(t*.8)*.025;plant.rotation.y=Math.sin(t*.6)*.06;moon.position.y=.85+Math.sin(t*.7)*.08;

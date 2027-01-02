@@ -1619,3 +1619,5 @@ addEventListener('wheel',e=>{const r=stage.getBoundingClientRect();if(r.bottom>0
 })();</script>
 
 <style>.deskBand,.deskBand>div,.deskBand>div>div{background:linear-gradient(180deg,#efe0c4,#f6efe0)!important}.deskBand h2,.deskBand p,.deskBand span{color:#211c14!important}</style>
+
+<script>(()=>{function clean(){document.querySelectorAll('.deskBand,.deskBand *').forEach(el=>{const bg=getComputedStyle(el).backgroundColor;const m=bg.match(/\d+/g);if(m&&+m[0]<45&&+m[1]<45&&+m[2]<45)el.style.setProperty('background','linear-gradient(180deg,#efe0c4,#f6efe0)','important')})}clean();setTimeout(clean,600);setTimeout(clean,2000)})();</script>

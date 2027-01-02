@@ -1623,3 +1623,5 @@ addEventListener('wheel',e=>{const r=stage.getBoundingClientRect();if(r.bottom>0
 <script>(()=>{function clean(){document.querySelectorAll('.deskBand,.deskBand *').forEach(el=>{const bg=getComputedStyle(el).backgroundColor;const m=bg.match(/\d+/g);if(m&&+m[0]<45&&+m[1]<45&&+m[2]<45)el.style.setProperty('background','linear-gradient(180deg,#efe0c4,#f6efe0)','important')})}clean();setTimeout(clean,600);setTimeout(clean,2000)})();</script>
 
 <style>.deskBand div{background:linear-gradient(180deg,#efe0c4,#f6efe0)!important}.deskBand::before,.deskBand::after{background:#f3e9d4!important}</style>
+
+<script>(()=>{function fix(){document.querySelectorAll('h2').forEach(h=>{if(!/ONE DESK/i.test(h.textContent))return;let el=h;for(let i=0;i<7&&el;i++){el.style.setProperty('background','linear-gradient(180deg,#efe0c4,#f6efe0)','important');el.querySelectorAll(':scope > div').forEach(d=>d.style.setProperty('background','linear-gradient(180deg,#efe0c4,#f6efe0)','important'));el=el.parentElement}h.style.setProperty('color','#211c14','important')})}fix();setTimeout(fix,700);setTimeout(fix,2500)})();</script>

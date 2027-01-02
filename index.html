@@ -1537,3 +1537,50 @@ main section{padding-inline:16px}
 @media(prefers-reduced-motion:reduce){.galleryPill,.gPoster,.hero .bookWrap{animation:none!important}}
 </style>
 <script>(()=>{const hero=document.querySelector('.hero');if(!hero||hero.querySelector('.galleryWall'))return;const pill=document.createElement('div');pill.className='galleryPill';pill.textContent='Surafel \u2726 The Gallery Edition';const h1=hero.querySelector('h1');if(h1)hero.insertBefore(pill,h1);const wall=document.createElement('div');wall.className='galleryWall';wall.setAttribute('aria-hidden','true');[['gp1','#0078BF','M','MPTC Smart Campus','Plate 01'],['gp2','#FF48B0','R','React & Next.js','Plate 05'],['gp3','#5E3A8C','V','VEXAMIA','Plate 02'],['gp4','#00A95C','AI','AI Automation','Plate 14']].forEach(p=>{const f=document.createElement('figure');f.className='gPoster '+p[0];f.innerHTML='<div class="gArt" style="background:linear-gradient(145deg,'+p[1]+',#211c14)">'+p[2]+'</div><figcaption>'+p[3]+'<small>'+p[4]+' \u00b7 Surafel</small></figcaption>';wall.appendChild(f)});hero.appendChild(wall)})();</script>
+
+<!-- SURAFEL MUSEUM WALL v2: book removed from hero, projects glide on curved wall -->
+<style>
+.hero{position:relative;z-index:79;background:linear-gradient(180deg,#fbf7ec 0%,#f5eedd 58%,#e9dbc0 100%)!important;min-height:100vh;padding:92px 0 54px;overflow:hidden}
+.hero:before{height:26%;opacity:.9}
+.hero .bookWrap,.hero .heroMeta,.hero .galleryWall,.hero .galleryPill{display:none!important}
+.heroTop{max-width:1240px;padding:0 6vw}
+.hero h1{font-size:clamp(42px,6vw,84px)!important;margin-top:2px}
+.museumPill{width:max-content;max-width:92vw;margin:14px auto 6px;background:#211c14;color:#fff8ea;border-radius:999px;padding:10px 24px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;box-shadow:0 14px 34px rgba(60,42,14,.28);position:relative;z-index:6;text-align:center}
+.museumStage{position:relative;z-index:5;height:min(540px,62vh);min-height:430px;margin-top:10px;perspective:1400px;overflow:hidden;cursor:grab;touch-action:pan-y}
+.museumStage:active{cursor:grabbing}
+.museumStage:before{content:"";position:absolute;left:50%;bottom:26px;width:min(1180px,94vw);height:150px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.95),rgba(233,219,192,.55) 55%,rgba(233,219,192,0) 75%);border-radius:50%;pointer-events:none}
+.mCard{position:absolute;left:50%;top:44%;width:340px;height:400px;margin:-200px 0 0 -170px;background:#fffdf7;padding:16px 16px 14px;border:1px solid rgba(80,62,34,.25);box-shadow:0 38px 70px rgba(76,55,20,.30);will-change:transform,opacity;text-align:left;cursor:pointer;-webkit-box-reflect:below 18px linear-gradient(transparent 72%,rgba(255,255,255,.28))}
+.mCard .mArt{height:258px;display:flex;flex-direction:column;justify-content:space-between;padding:22px;color:#fff;overflow:hidden;position:relative}
+.mCard .mArt b{font-size:92px;line-height:.85;font-weight:900;letter-spacing:-.06em;text-shadow:0 6px 24px rgba(0,0,0,.28)}
+.mCard .mArt span{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase}
+.mCard h3{font-size:30px;line-height:.95;text-transform:uppercase;letter-spacing:-.03em;margin:16px 2px 6px;color:#211c14}
+.mCard p{font-family:Fraunces,serif;font-style:italic;font-size:17px;color:#5b4c33;margin:0 2px}
+.mCaption{position:relative;z-index:6;text-align:center;font-family:Fraunces,serif;font-size:clamp(24px,3vw,38px);color:#211c14;margin-top:2px}
+.mCaption small{display:block;font-family:'Space Mono',monospace;font-style:normal;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#8a7757;margin-top:6px}
+.mList{position:relative;z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:1240px;margin:22px auto 0;padding:0 4vw}
+.mList button{border:1.5px solid rgba(70,54,28,.45);background:rgba(255,253,247,.85);color:#3a3020;border-radius:999px;padding:8px 14px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .25s}
+.mList button:hover{transform:translateY(-2px)}
+.mList button.on{background:#211c14;color:#fff8ea;border-color:#211c14}
+.mHint{text-align:center;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#8a7757;margin-top:16px;position:relative;z-index:6}
+@media(max-width:760px){.hero{padding-top:80px}.museumStage{height:500px;min-height:460px}.mCard{width:272px;height:352px;margin:-176px 0 0 -136px}.mCard .mArt{height:212px}.mCard .mArt b{font-size:68px}.mCard h3{font-size:24px}.museumPill{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.mCard{-webkit-box-reflect:none}}
+</style>
+<script>(()=>{const hero=document.querySelector('.hero');if(!hero||hero.querySelector('.museumStage'))return;
+const P=[['MPTC Smart Campus','Project \u00b7 College \u00b7 Addis Ababa','#0078BF','M'],['VEXAMIA','Brand \u00b7 CEO','#5E3A8C','V'],['Game Operating System','Project \u00b7 Windows','#C24B3F','G'],['This Portfolio','Project \u00b7 GitHub Pages','#00A478','S'],['React & Next.js','Skill \u00b7 Frontend','#FF48B0','R'],['Node.js & APIs','Skill \u00b7 Backend','#00A95C','N'],['Python','Skill \u00b7 Automation','#1B7A6E','Py'],['Java','Skill \u00b7 Applications','#FF8B3D','J'],['C# & Windows','Skill \u00b7 Windows','#7A3B69','C#'],['PHP','Skill \u00b7 Web Backend','#4A5D8F','Php'],['MongoDB','Skill \u00b7 Database','#2E7D5B','Mo'],['PostgreSQL & SQL','Skill \u00b7 Relational','#33658A','Pg'],['TypeScript','Skill \u00b7 Every Layer','#FF7477','Ts'],['AI Automation','Service \u00b7 VEXAMIA','#B84A2B','AI'],['Website Services','Service \u00b7 VEXAMIA','#C2185B','W'],['Interface & Motion','Craft \u00b7 Interaction','#E65100','I'],['VEXAMIA Windows Agent','Project \u00b7 AI Agent','#0B7285','VA']];
+const pill=document.createElement('div');pill.className='museumPill';pill.textContent='Surafel \u2726 Projects on the wall';const h1=hero.querySelector('h1');if(h1)h1.after(pill);
+const stage=document.createElement('div');stage.className='museumStage';stage.setAttribute('aria-label','All 17 projects gliding on a curved museum wall - drag to explore, click a project to open it');
+const cards=P.map((p,i)=>{const c=document.createElement('article');c.className='mCard';c.innerHTML='<div class="mArt" style="background:linear-gradient(150deg,'+p[2]+',#211c14)"><span>Plate '+String(i+1).padStart(2,'0')+' / 17</span><b>'+p[3]+'</b><span>'+p[1]+'</span></div><h3>'+p[0]+'</h3><p>'+p[1]+' \u00b7 Surafel</p>';c.addEventListener('click',()=>{if(Math.abs(moved)>6)return;const rows=document.querySelectorAll('.row');if(rows[i])rows[i].click()});stage.appendChild(c);return c});
+const cap=document.createElement('div');cap.className='mCaption';const list=document.createElement('div');list.className='mList';const hint=document.createElement('div');hint.className='mHint';hint.textContent='Drag to glide \u00b7 Click a project to open it \u00b7 Scroll for the desk';
+let pos=0,target=null,down=false,startX=0,startPos=0,moved=0,hover=false;
+const btns=P.map((p,i)=>{const b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0')+' '+p[0];b.addEventListener('click',()=>{let d=i-pos;d=((d%17)+25.5)%17-8.5;target=pos+d});list.appendChild(b);return b});
+hero.append(stage,cap,list,hint);
+stage.addEventListener('pointerdown',e=>{down=true;moved=0;startX=e.clientX;startPos=pos;target=null;stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{if(!down)return;moved=e.clientX-startX;pos=startPos-moved/260});
+['pointerup','pointercancel'].forEach(ev=>stage.addEventListener(ev,()=>{down=false;setTimeout(()=>moved=0,50)}));
+stage.addEventListener('pointerenter',()=>hover=true);stage.addEventListener('pointerleave',()=>hover=false);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let lastActive=-1;
+function frame(){if(!down){if(target!==null){pos+=(target-pos)*.07;if(Math.abs(target-pos)<.002){pos=target;target=null}}else if(!hover&&!reduced)pos+=.0038}
+const spacing=Math.min(430,Math.max(300,innerWidth*.30));let active=((Math.round(pos)%17)+17)%17;
+cards.forEach((c,i)=>{let d=i-pos;d=((d%17)+25.5)%17-8.5;const ad=Math.abs(d);const x=d*spacing;const rot=Math.max(-58,Math.min(58,-d*17));const sc=Math.max(.62,1-ad*.085);const y=ad*ad*7;c.style.transform='translateX('+x+'px) translateY('+y+'px) translateZ('+(-ad*130)+'px) rotateY('+rot+'deg) scale('+sc+')';c.style.opacity=ad>3.6?0:1;c.style.pointerEvents=ad>3.6?'none':'auto';c.style.zIndex=100-Math.round(ad*10);c.style.filter='brightness('+(1-ad*.07)+')'});
+if(active!==lastActive){lastActive=active;cap.innerHTML=P[active][0]+'<small>'+P[active][1]+' \u00b7 '+(active+1)+' of 17</small>';btns.forEach((b,i)=>b.classList.toggle('on',i===active))}
+requestAnimationFrame(frame)}frame()})();</script>

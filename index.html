@@ -1584,3 +1584,12 @@ const spacing=Math.min(430,Math.max(300,innerWidth*.30));let active=((Math.round
 cards.forEach((c,i)=>{let d=i-pos;d=((d%17)+25.5)%17-8.5;const ad=Math.abs(d);const x=d*spacing;const rot=Math.max(-58,Math.min(58,-d*17));const sc=Math.max(.62,1-ad*.085);const y=ad*ad*7;c.style.transform='translateX('+x+'px) translateY('+y+'px) translateZ('+(-ad*130)+'px) rotateY('+rot+'deg) scale('+sc+')';c.style.opacity=ad>3.6?0:1;c.style.pointerEvents=ad>3.6?'none':'auto';c.style.zIndex=100-Math.round(ad*10);c.style.filter='brightness('+(1-ad*.07)+')'});
 if(active!==lastActive){lastActive=active;cap.innerHTML=P[active][0]+'<small>'+P[active][1]+' \u00b7 '+(active+1)+' of 17</small>';btns.forEach((b,i)=>b.classList.toggle('on',i===active))}
 requestAnimationFrame(frame)}frame()})();</script>
+
+<!-- SURAFEL MUSEUM WALL v3: desk moved below hero, clean cream wall -->
+<style>
+body::after{opacity:.05!important}#fxGradTrail{opacity:.35!important}
+.deskSection{position:relative;z-index:2;background:linear-gradient(180deg,#f3e9d4,#efe0c4 55%,#e7d3ac);padding:70px 0 30px;overflow:hidden}
+.deskSection #fxDeskStage{margin:0 auto;max-width:1240px}
+.hero{min-height:auto}
+</style>
+<script>(()=>{function moveDesk(){const hero=document.querySelector('.hero');const desk=document.querySelector('#fxDeskStage');if(!hero||!desk)return false;if(desk.closest('.deskSection'))return true;const sec=document.createElement('section');sec.className='deskSection';sec.setAttribute('aria-label','Surafel desk scene');hero.after(sec);sec.appendChild(desk);return true}if(!moveDesk()){const mo=new MutationObserver(()=>{if(moveDesk())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),8000)}})();</script>

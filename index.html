@@ -757,8 +757,8 @@ var mptcVal=smallest('29 STANDARDS',50);if(mptcVal){var scope=mptcVal.parentElem
 walk(document.body);
 var meta=document.querySelector('meta[name="description"]');if(meta)meta.setAttribute('content',fix(meta.getAttribute('content'))+' Windows apps and AI agents by Surafel Yosef.');
 var logo=document.querySelector('.logo');
-if(logo&&!logo.querySelector('img')){var img=document.createElement('img');img.src='https://github.com/Mrleosura.png?size=96';img.alt='Surafel Yosef - Mrleosura';logo.insertBefore(img,logo.firstChild);var badge=document.createElement('span');badge.className='vexBadge';badge.textContent='VEXAMIA';logo.appendChild(badge);}
-var fav=document.createElement('link');fav.rel='icon';fav.href='https://github.com/Mrleosura.png?size=64';document.head.appendChild(fav);
+if(logo&&!logo.querySelector('img')){var img=document.createElement('img');img.src='profile.jpg';img.alt='Surafel Yosef - Mrleosura';logo.insertBefore(img,logo.firstChild);var badge=document.createElement('span');badge.className='vexBadge';badge.textContent='VEXAMIA';logo.appendChild(badge);}
+var fav=document.createElement('link');fav.rel='icon';fav.href='profile.jpg';document.head.appendChild(fav);
 var hero=document.querySelector('.hero');
 if(hero){var ring=document.createElement('div');ring.className='heroRing';hero.appendChild(ring);
 [['WINDOWS APPS','6%','300px','0s'],['AI AGENTS','78%','250px','1.2s'],['VEXAMIA','84%','520px','2s'],['FULL STACK','3%','560px','.6s']].forEach(function(c){var d=document.createElement('div');d.className='orbitChip';d.textContent=c[0];d.style.left=c[1];d.style.top=c[2];d.style.animationDelay=c[3];hero.appendChild(d);});
@@ -849,8 +849,8 @@ header{background:transparent!important;mix-blend-mode:difference!important;colo
 (function(){
 /* round logo outside the blended header + round tab favicon */
 var badge=document.querySelector('.logo .vexBadge');if(badge)badge.remove();
-if(!document.querySelector('.roundLogo')){var av=document.createElement('img');av.className='roundLogo';av.src='https://github.com/Mrleosura.png?size=128';av.alt='Surafel Yosef';document.body.appendChild(av);}
-var favImg=new Image();favImg.crossOrigin='anonymous';favImg.onload=function(){try{var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');x.beginPath();x.arc(64,64,62,0,Math.PI*2);x.closePath();x.clip();x.drawImage(favImg,0,0,128,128);x.strokeStyle='#ffffff';x.lineWidth=5;x.beginPath();x.arc(64,64,59,0,Math.PI*2);x.stroke();document.querySelectorAll('link[rel~="icon"]').forEach(function(l){l.remove();});var link=document.createElement('link');link.rel='icon';link.type='image/png';link.href=c.toDataURL('image/png');document.head.appendChild(link);}catch(e){}};favImg.src='https://github.com/Mrleosura.png?size=128';
+if(!document.querySelector('.roundLogo')){var av=document.createElement('img');av.className='roundLogo';av.src='profile.jpg';av.alt='Surafel Yosef';document.body.appendChild(av);}
+var favImg=new Image();favImg.onload=function(){try{var c=document.createElement('canvas');c.width=c.height=128;var x=c.getContext('2d');x.beginPath();x.arc(64,64,62,0,Math.PI*2);x.closePath();x.clip();x.drawImage(favImg,0,0,128,128);x.strokeStyle='#ffffff';x.lineWidth=5;x.beginPath();x.arc(64,64,59,0,Math.PI*2);x.stroke();document.querySelectorAll('link[rel~="icon"]').forEach(function(l){l.remove();});var link=document.createElement('link');link.rel='icon';link.type='image/png';link.href=c.toDataURL('image/png');document.head.appendChild(link);}catch(e){}};favImg.src='profile.jpg';
 /* true 3D page: segmented curling leaf with front/back faces */
 var leaf=document.querySelector('.flipLeaf')||document.getElementById('leaf');if(!leaf)return;
 var book=leaf.parentElement,wrap=book.parentElement;
@@ -1288,125 +1288,1033 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){run=false;
 
 <style>#fx3D{transform:translateX(9%) scale(.94);opacity:.92}#fx3DBar{right:72px}#fxCubeWrap{left:auto;right:6%;bottom:5%}</style>
 
-<!-- SURAFEL ULTRA v8: original procedural 3D desk + laptop stage (inspired by studied ComputersCanvas patterns) -->
+<!-- SURAFEL ULTRA v8 PRO: standalone full-screen procedural 3D desk + laptop studio -->
 <style>
-#fxDeskStage{position:relative;z-index:5;margin:34px auto 8px;width:min(1180px,94vw);height:min(560px,72vh);min-height:400px;border:3px solid #171512;border-radius:26px;overflow:hidden;background:linear-gradient(180deg,#241f3d 0%,#171512 72%);box-shadow:18px 18px 0 rgba(23,21,18,.85);cursor:grab;touch-action:pan-y}
+section.deskRunway,.deskRunway{position:relative;z-index:80;height:250vh;padding:0!important;margin:0!important;width:100%!important;max-width:none!important;background:#EFE6D2;transition:background .7s ease;overflow:clip}
+.deskRunway[data-mode="night"]{background:#0D1017}
+#fxDeskStage{position:sticky;top:0;left:0;width:100%;height:100svh;min-height:580px;margin:0;border:0;border-radius:0;overflow:hidden;background:#EFE6D2;cursor:grab;touch-action:pan-y;transition:background .7s ease;will-change:clip-path,transform}
+#fxDeskStage[data-mode="night"]{background:#0D1017}
 #fxDeskStage:active{cursor:grabbing}
-#fxDeskCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-#fxDeskHead{position:absolute;left:20px;top:18px;z-index:3;color:#171512;pointer-events:none}
-#fxDeskHead b{display:block;font-family:"Archivo",sans-serif;font-size:clamp(22px,3.4vw,40px);letter-spacing:-.01em;line-height:1}
-#fxDeskHead b em{color:#915EFF;font-style:normal}
-#fxDeskHead span{font-family:"Space Mono",monospace;font-size:11px;letter-spacing:.28em;text-transform:uppercase;opacity:.85}
-#fxDeskDot{width:14px;height:14px;border-radius:50%;background:#915EFF;margin-bottom:12px;box-shadow:0 0 0 0 rgba(145,94,255,.7);animation:fxPulse 2s infinite}
-@keyframes fxPulse{70%{box-shadow:0 0 0 14px rgba(145,94,255,0)}100%{box-shadow:0 0 0 0 rgba(145,94,255,0)}}
-#fxDeskBar{position:absolute;right:16px;top:16px;z-index:4;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-#fxDeskBar button{background:rgba(23,21,18,.85);color:#F4EFE3;border:2px solid #F4EFE3;border-radius:999px;padding:7px 12px;font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.16em;cursor:pointer;transition:transform .25s,background .25s,color .25s}
-#fxDeskBar button:hover{transform:translateY(-3px) scale(1.06)}
-#fxDeskBar button.on{background:#915EFF;color:#fff;border-color:#171512}
-#fxDeskHint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;color:rgba(23,21,18,.78);font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;pointer-events:none;white-space:nowrap}
-@media(max-width:640px){#fxDeskStage{min-height:340px;height:58vh}#fxDeskHead{left:14px;top:12px}#fxDeskBar{top:auto;bottom:38px;right:10px}}
-@media(prefers-reduced-motion:reduce){#fxDeskStage{display:none}}
+#fxDeskCanvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#fxDeskVeil{position:absolute;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse 90% 85% at 50% 50%,transparent 58%,rgba(23,21,18,.15) 100%);transition:opacity .5s,background .7s}
+#fxDeskStage[data-mode="night"] #fxDeskVeil{background:radial-gradient(ellipse 90% 85% at 50% 50%,transparent 48%,rgba(5,7,12,.58) 100%)}
+#fxDeskExitVeil{position:absolute;inset:0;pointer-events:none;z-index:4;background:#111110;opacity:0}
+#fxDeskHead{position:absolute;left:clamp(20px,3.8vw,54px);top:clamp(82px,10.5vh,104px);z-index:6;color:#171512;pointer-events:none;max-width:min(410px,42vw);padding:14px 18px;border-radius:18px;background:rgba(244,239,227,.82);border:1.5px solid rgba(23,21,18,.14);backdrop-filter:blur(12px);box-shadow:0 12px 32px rgba(23,21,18,.12);transition:color .5s ease,background .5s ease,border-color .5s ease,transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
+#fxDeskStage[data-mode="night"] #fxDeskHead{color:#F4EFE3;background:rgba(13,16,23,.76);border-color:rgba(244,239,227,.18);box-shadow:0 14px 36px rgba(0,0,0,.45)}
+#fxDeskEyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"Space Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;margin-bottom:8px;opacity:.88}
+#fxDeskStage[data-mode="night"] #fxDeskEyebrow{color:#F4EFE3}
+#fxDeskDot{width:8px;height:8px;border-radius:50%;background:#00A95C;flex:none;box-shadow:0 0 0 0 rgba(0,169,92,.65);animation:fxDeskPulse 2.2s infinite}
+@keyframes fxDeskPulse{70%{box-shadow:0 0 0 9px rgba(0,169,92,0)}100%{box-shadow:0 0 0 0 rgba(0,169,92,0)}}
+#fxDeskHead h2{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(28px,3.6vw,50px);line-height:.94;letter-spacing:-.045em;text-transform:uppercase;margin:0}
+#fxDeskHead h2 em{font-family:"Fraunces",serif;font-weight:400;font-style:italic;text-transform:none;letter-spacing:-.02em;color:#0078BF;margin-left:.08em}
+#fxDeskStage[data-mode="night"] #fxDeskHead h2 em{color:#FFE800}
+#fxDeskSub{margin-top:8px;font-family:"Fraunces",serif;font-size:clamp(13px,1.1vw,15.5px);line-height:1.38;opacity:.82;max-width:34ch}
+#fxDeskBar{position:absolute;right:clamp(108px,8.5vw,132px);top:clamp(82px,10.5vh,104px);z-index:32;pointer-events:auto;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end;max-width:min(540px,46vw);padding:6px;border-radius:999px;background:rgba(244,239,227,.84);border:1.5px solid rgba(23,21,18,.18);backdrop-filter:blur(12px);box-shadow:0 10px 28px rgba(23,21,18,.12)}
+#fxDeskStage[data-mode="night"] #fxDeskBar{background:rgba(16,20,30,.78);border-color:rgba(244,239,227,.22);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#fxDeskBar button{position:relative;z-index:1;pointer-events:auto;background:transparent;color:#171512;border:0;border-radius:999px;padding:7px 11px;font-family:"Space Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s,transform .2s;white-space:nowrap;flex:none}
+#fxDeskStage[data-mode="night"] #fxDeskBar button{color:#F4EFE3}
+#fxDeskBar button:hover{background:rgba(23,21,18,.1);transform:translateY(-1px)}
+#fxDeskStage[data-mode="night"] #fxDeskBar button:hover{background:rgba(255,255,255,.12)}
+#fxDeskBar button.on{background:#171512;color:#FFE800}
+#fxDeskStage[data-mode="night"] #fxDeskBar button.on{background:#FFE800;color:#171512}
+#fxDeskBar .deskSep{width:1px;height:18px;background:rgba(23,21,18,.18);align-self:center;margin:0 2px;flex:none}
+#fxDeskStage[data-mode="night"] #fxDeskBar .deskSep{background:rgba(244,239,227,.22)}
+#fxDeskFoot{position:absolute;left:50%;bottom:clamp(18px,2.8vh,28px);transform:translateX(-50%);z-index:6;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;max-width:min(680px,78vw)}
+#fxDeskPhaseBar{display:flex;align-items:center;gap:12px;padding:8px 16px;border-radius:999px;background:rgba(244,239,227,.86);border:1.5px solid rgba(23,21,18,.18);backdrop-filter:blur(10px);color:#171512;font-family:"Space Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 8px 24px rgba(23,21,18,.1);white-space:nowrap}
+#fxDeskStage[data-mode="night"] #fxDeskPhaseBar{background:rgba(16,20,30,.8);border-color:rgba(244,239,227,.22);color:#F4EFE3}
+#fxDeskProg{width:84px;height:4px;border-radius:99px;background:rgba(23,21,18,.18);overflow:hidden}
+#fxDeskStage[data-mode="night"] #fxDeskProg{background:rgba(244,239,227,.2)}
+#fxDeskProg i{display:block;height:100%;width:100%;background:#0078BF;transform-origin:0 50%;transform:scaleX(0)}
+#fxDeskStage[data-mode="night"] #fxDeskProg i{background:#FFE800}
+#fxDeskHint{font-family:"Space Mono",monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#171512;background:rgba(255,253,247,.78);padding:5px 12px;border-radius:999px;white-space:nowrap}
+#fxDeskStage[data-mode="night"] #fxDeskHint{color:#F4EFE3;background:rgba(14,18,26,.7)}
+@media(max-width:1020px){
+  #fxDeskBar{right:auto;left:50%;top:auto;bottom:108px;transform:translateX(-50%);max-width:calc(100vw - 32px);flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  #fxDeskBar::-webkit-scrollbar{display:none}
+  #fxDeskHead{max-width:min(440px,84vw)}
+  #fxDeskSub{display:none}
+}
+@media(max-width:760px){
+  .deskRunway{height:190vh}
+  #fxDeskStage{min-height:100svh}
+  #fxDeskHead{left:14px;top:72px;padding:10px 13px;border-radius:14px;max-width:calc(100vw - 28px)}
+  #fxDeskEyebrow{font-size:8.5px;letter-spacing:.14em;margin-bottom:5px}
+  #fxDeskHead h2{font-size:clamp(24px,7.5vw,34px)}
+  #fxDeskBar{bottom:106px;padding:5px;gap:2px;max-width:calc(100vw - 24px)}
+  #fxDeskBar button{padding:7px 10px;font-size:9px;letter-spacing:.08em}
+  #fxDeskFoot{bottom:58px;max-width:94vw}
+  #fxDeskPhaseBar{font-size:8.5px;letter-spacing:.12em;padding:6px 12px}
+  #fxDeskProg{width:56px}
+  #fxDeskHint{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .deskRunway{height:100svh}
+  #fxDeskDot{animation:none}
+  #fxDeskStage{clip-path:none!important}
+}
 </style>
 <script type="module">
-const R=matchMedia('(prefers-reduced-motion: reduce)').matches,hero=document.querySelector('.hero');
-if(hero&&!R){try{
-const THREE=await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
-const stage=document.createElement('div');stage.id='fxDeskStage';stage.setAttribute('aria-label','Interactive desk and laptop scene - drag to orbit');
-stage.innerHTML='<div id="fxDeskHead"><div id="fxDeskDot"></div><span>THE WORKING ROOM</span><b>SURAFEL\'S <em>DESK</em></b></div><div id="fxDeskBar"></div><div id="fxDeskHint">DRAG TO ORBIT · SCROLL ZOOM WITH CTRL</div>';
-const bookWrap=hero.querySelector('.bookWrap');if(bookWrap&&bookWrap.nextSibling)hero.insertBefore(stage,bookWrap.nextSibling);else hero.appendChild(stage);
-const canvas=document.createElement('canvas');canvas.id='fxDeskCanvas';stage.prepend(canvas);
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});renderer.setClearColor(0x000000,0);renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xF4EFE3,20,38);
-const camera=new THREE.PerspectiveCamera(25,1,.1,100);camera.position.set(9,5.2,11);
-/* lighting pattern studied: hemisphere + point + shadow spot */
-scene.add(new THREE.HemisphereLight(0xffffff,0xF4EFE3,1.2));
-const spot=new THREE.SpotLight(0xffffff,320,40,.55,1,1.6);spot.position.set(-8,10,6);spot.castShadow=true;spot.shadow.mapSize.set(1024,1024);scene.add(spot);
-const point=new THREE.PointLight(0x915EFF,55,24);point.position.set(5,4,5);scene.add(point);
-const lampLight=new THREE.PointLight(0xFFD9A0,26,9);scene.add(lampLight);
-const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.18,...o});
-const box=(w,h,d,c,x=0,y=0,z=0,o={})=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),M(c,o));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;return m};
-const cyl=(rt,rb,h,c,x=0,y=0,z=0,seg=28,o={})=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),M(c,o));m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;return m};
-const world=new THREE.Group();scene.add(world);
-/* floor + rug + wall */
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(34,22),M(0xE8DCC4,{roughness:.9}));floor.rotation.x=-Math.PI/2;floor.position.y=-2.55;floor.receiveShadow=true;world.add(floor);
-const rug=cyl(3.6,3.6,.05,0xB79CED,0,-2.5,.6,48);world.add(rug);
-const wall=box(15,8,.18,0xEFE6D2,0,1.4,-3.4,{roughness:.95});wall.material.transparent=true;wall.material.opacity=.45;world.add(wall);
-for(let i=0;i<5;i++){const panel=box(2.2,5.6,.06,[0xFF48B0,0xFFE800,0x0078BF,0x00A95C,0xFF8B3D][i],-5.4+i*2.7,1.1,-3.28,{roughness:.8});panel.material.transparent=true;panel.material.opacity=.16;world.add(panel)}
-/* window with moon */
-const win=new THREE.Group();win.position.set(4.6,2.5,-3.25);win.add(box(2.5,3,.1,0xBFE3F2,0,0,0,{emissive:0x7fb8d8}));win.add(box(2.7,.14,.16,0xF4EFE3,0,1.55,.03));win.add(box(2.7,.14,.16,0xF4EFE3,0,-1.55,.03));win.add(box(.14,3.2,.16,0xF4EFE3,-1.32,0,.03));win.add(box(.14,3.2,.16,0xF4EFE3,1.32,0,.03));win.add(box(.08,3,.12,0xF4EFE3,0,0,.04));const moon=new THREE.Mesh(new THREE.SphereGeometry(.34,28,28),M(0xFFE800,{emissive:0xaa8800}));moon.position.set(.62,.85,.18);win.add(moon);world.add(win);
-/* desk */
-const desk=new THREE.Group();world.add(desk);
-desk.add(box(7.6,.28,3.1,0x8a5a33,0,-.55,0,{roughness:.65}));desk.add(box(7.9,.12,3.35,0x6e4525,0,-.36,0));
-[[-3.45,-1.25],[3.45,-1.25],[-3.45,1.25],[3.45,1.25]].forEach(p=>desk.add(box(.24,1.95,.24,0x3a2a1c,p[0],-1.62,p[1])));
-desk.add(box(1.7,.85,2.6,0x54371f,-2.75,-1.15,0));[-.88,-1.18,-1.48].forEach(y=>{desk.add(box(1.5,.05,.05,0xFFE800,-2.75,y,1.33))});
-/* code screen texture */
-const makeScreen=(title,lines)=>{const c=document.createElement('canvas');c.width=640;c.height=400;const g=c.getContext('2d');const tex=new THREE.CanvasTexture(c);let blink=true;
-const draw=()=>{g.fillStyle='#0d1117';g.fillRect(0,0,640,400);g.fillStyle='#161b22';g.fillRect(0,0,640,44);['#FF48B0','#FFE800','#00A95C'].forEach((col,i)=>{g.fillStyle=col;g.beginPath();g.arc(28+i*34,22,9,0,6.283);g.fill()});g.fillStyle='#F4EFE3';g.font='700 19px monospace';g.fillText(title,130,29);lines.forEach((ln,i)=>{g.fillStyle=ln[1];g.font='20px monospace';g.fillText(ln[0],34,92+i*38)});if(blink){g.fillStyle='#7CFC9A';g.fillRect(34,92+lines.length*38-20,13,24)}tex.needsUpdate=true};draw();setInterval(()=>{blink=!blink;draw()},560);return tex};
-const lapTex=makeScreen('SURAFEL OS — portfolio.js',[['const surafel = {','#FF48B0'],['  stack: ["React","Node","SQL"],','#7CFC9A'],['  entries: 17, ink: "bold",','#FFE800'],['  ship: () => "amazing"','#79c0ff'],['};  // Addis Ababa','#8b949e']]);
-const monTex=makeScreen('VEXAMIA — dashboard',[['▸ 85 AI tools online','#7CFC9A'],['▸ 16 modules healthy','#FFE800'],['▸ MPTC campus live','#79c0ff'],['▸ build: SUCCESS ✓','#FF48B0']]);
-/* laptop */
-const laptop=new THREE.Group();laptop.position.set(-.55,-.28,.55);laptop.rotation.y=.32;world.add(laptop);
-laptop.add(box(2.5,.13,1.7,0x2b2f36,0,0,0,{metalness:.65,roughness:.3}));
-for(let r=0;r<4;r++)for(let k=0;k<11;k++)laptop.add(box(.16,.035,.16,(r+k)%7===0?0x915EFF:0x171a20,-1+k*.2,.085,-.52+r*.22));
-laptop.add(box(.85,.03,.5,0x3a3f47,0,.08,.52));
-const lid=new THREE.Group();lid.position.set(0,.06,-.82);lid.rotation.x=-.32;laptop.add(lid);
-lid.add(box(2.5,1.65,.09,0x1c1f26,0,.82,0,{metalness:.6,roughness:.3}));
-const lapScreen=new THREE.Mesh(new THREE.PlaneGeometry(2.3,1.45),new THREE.MeshBasicMaterial({map:lapTex}));lapScreen.position.set(0,.82,.055);lid.add(lapScreen);
-/* external monitor */
-const mon=new THREE.Group();mon.position.set(2.05,-.28,-.72);mon.rotation.y=-.34;world.add(mon);
-mon.add(box(2.9,1.85,.1,0x14161c,0,1.55,0,{metalness:.55,roughness:.3}));
-const monScreen=new THREE.Mesh(new THREE.PlaneGeometry(2.68,1.64),new THREE.MeshBasicMaterial({map:monTex}));monScreen.position.set(0,1.55,.06);mon.add(monScreen);
-mon.add(box(.22,1.05,.22,0x2b2f36,0,.28,-.08));mon.add(box(1.25,.09,.72,0x2b2f36,0,-.2,0));
-/* keyboard + mouse */
-const kb=new THREE.Group();kb.position.set(1.75,-.24,.72);kb.rotation.y=-.1;world.add(kb);kb.add(box(2.3,.09,.78,0x1c1f26,0,0,0));
-for(let r=0;r<3;r++)for(let k=0;k<12;k++)kb.add(box(.14,.04,.14,(r*12+k)%9===0?0xFF48B0:0xF4EFE3,-.98+k*.18,.06,-.22+r*.2));
-const mouse=new THREE.Mesh(new THREE.SphereGeometry(.24,26,20),M(0x915EFF,{roughness:.25,metalness:.4}));mouse.scale.set(1,.55,1.45);mouse.position.set(3.25,-.2,.85);mouse.castShadow=true;world.add(mouse);
-/* mug with steam */
-const mug=new THREE.Group();mug.position.set(-2.25,-.28,.95);world.add(mug);
-mug.add(cyl(.27,.23,.5,0xFF48B0,0,.25,0));mug.add(cyl(.23,.23,.04,0x3a2415,0,.5,0));const handle=new THREE.Mesh(new THREE.TorusGeometry(.19,.045,12,28),M(0xFF48B0));handle.position.set(.3,.27,0);handle.castShadow=true;mug.add(handle);
-const steam=[];for(let i=0;i<7;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(.07,12,12),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.35}));s.position.set(-2.25,.45+i*.16,.95);s.userData.o=i;world.add(s);steam.push(s)}
-/* lamp */
-const lamp=new THREE.Group();lamp.position.set(-3.25,-.28,-.85);world.add(lamp);
-lamp.add(cyl(.42,.5,.12,0x171512,0,.06,0));const arm1=cyl(.055,.055,1.7,0xFFE800,.28,.85,0);arm1.rotation.z=-.35;lamp.add(arm1);const arm2=cyl(.055,.055,1.35,0xFFE800,.95,1.72,0);arm2.rotation.z=.85;lamp.add(arm2);
-const shade=new THREE.Mesh(new THREE.ConeGeometry(.48,.62,32,1,true),M(0xFFE800,{side:THREE.DoubleSide,emissive:0x553f00}));shade.position.set(1.42,1.95,0);shade.rotation.z=.7;shade.castShadow=true;lamp.add(shade);
-const bulb=new THREE.Mesh(new THREE.SphereGeometry(.16,20,20),new THREE.MeshBasicMaterial({color:0xFFF2B0}));bulb.position.set(1.55,1.82,0);lamp.add(bulb);lampLight.position.set(-1.7,1.55,-.85);
-/* plant */
-const plant=new THREE.Group();plant.position.set(3.35,-.28,-1.05);world.add(plant);plant.add(cyl(.3,.24,.52,0xC24B3F,0,.26,0));
-for(let i=0;i<9;i++){const leaf=new THREE.Mesh(new THREE.ConeGeometry(.13,.95,7),M(i%2?0x00A95C:0x1B7A6E,{flatShading:true}));const a=i/9*6.283;leaf.position.set(Math.cos(a)*.2,.85,Math.sin(a)*.2);leaf.rotation.set(Math.sin(a)*.55,0,Math.cos(a)*.55);leaf.castShadow=true;plant.add(leaf)}
-/* books + phone + headphones */
-[['#FF48B0',0],['#0078BF',.17],['#FFE800',.34]].forEach((b,i)=>{const bk=box(1.05,.16,.78,parseInt(b[0].slice(1),16),-3.05,-.2+b[1],.72);bk.rotation.y=i*.22;world.add(bk)});
-const phone=box(.52,.05,1.05,0x101318,2.95,-.24,.15,{metalness:.6});phone.rotation.y=.5;world.add(phone);
-const band=new THREE.Mesh(new THREE.TorusGeometry(.52,.07,12,40,Math.PI),M(0x171512,{roughness:.4}));band.position.set(-1.95,-.05,-.75);band.rotation.z=0;band.castShadow=true;world.add(band);
-[-2.47,-1.43].forEach(x=>world.add(cyl(.2,.2,.16,0x915EFF,x,-.12,-.75)));
-/* chair */
-const chair=new THREE.Group();chair.position.set(.35,-2.5,2.65);chair.rotation.y=Math.PI+.28;world.add(chair);
-chair.add(box(1.55,.18,1.4,0x5E3A8C,0,1.25,0));const back=box(1.45,1.9,.16,0x4a2d70,0,2.45,-.68);back.rotation.x=.12;chair.add(back);
-chair.add(cyl(.09,.09,1.15,0x2b2f36,0,.62,0));for(let i=0;i<5;i++){const leg=box(.95,.09,.14,0x2b2f36,Math.cos(i/5*6.283)*.42,.1,Math.sin(i/5*6.283)*.42);leg.rotation.y=-i/5*6.283;chair.add(leg);const wheel=new THREE.Mesh(new THREE.SphereGeometry(.11,16,16),M(0x171512));wheel.position.set(Math.cos(i/5*6.283)*.85,.02,Math.sin(i/5*6.283)*.85);chair.add(wheel)}
-/* floating code cards */
-const cards=[];[['{ }','#FF48B0',-3.6,2.5,-1.4],['</>','#0078BF',3.9,2.9,-1.2],['17','#FFE800',.2,3.35,-2.1]].forEach(c=>{const cv=document.createElement('canvas');cv.width=cv.height=256;const g=cv.getContext('2d');g.fillStyle='rgba(20,18,28,.92)';g.beginPath();g.roundRect(8,8,240,240,34);g.fill();g.strokeStyle=c[1];g.lineWidth=10;g.stroke();g.fillStyle=c[1];g.font='900 104px monospace';g.textAlign='center';g.textBaseline='middle';g.fillText(c[0],128,136);const tex=new THREE.CanvasTexture(cv);const m=new THREE.Mesh(new THREE.PlaneGeometry(1.05,1.05),new THREE.MeshBasicMaterial({map:tex,transparent:true,side:THREE.DoubleSide}));m.position.set(c[2],c[3],c[4]);m.userData={y:c[3],o:Math.random()*6};world.add(m);cards.push(m)});
-world.position.y=.15;
-/* orbit: polar-locked like studied component, custom lightweight */
-let rotY=-.42,rotX=.16,tRotY=-.42,tRotX=.16,dist=13.5,tDist=13.5,down=false,lx=0,ly=0,velY=0,auto=true,hovering=false,lastMove=0;
-const views={ANGLE:[-.42,.16,13.5],FRONT:[0,.08,13],TOP:[-.25,.78,14.5],CLOSE:[-.18,.12,8.6]};
-const bar=stage.querySelector('#fxDeskBar');Object.keys(views).forEach((v,i)=>{const b=document.createElement('button');b.textContent=v;if(i===0)b.className='on';b.onclick=e=>{e.stopPropagation();[tRotY,tRotX,tDist]=views[v];auto=false;bar.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};bar.appendChild(b)});
-const nightBtn=document.createElement('button');nightBtn.textContent='NIGHT';let night=false;nightBtn.onclick=e=>{e.stopPropagation();night=!night;nightBtn.classList.toggle('on',night);spot.intensity=night?90:320;point.intensity=night?90:55;lampLight.intensity=night?70:26;stage.style.background=night?'linear-gradient(180deg,#0b0918,#171512 75%)':''};bar.appendChild(nightBtn);
-stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;down=true;auto=false;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId)});
-stage.addEventListener('pointermove',e=>{hovering=true;lastMove=performance.now();auto=false;const dx=e.clientX-lx,dy=e.clientY-ly;velY=-dx*.006;tRotY+=velY;tRotX=Math.max(-.05,Math.min(.85,tRotX+dy*.003));lx=e.clientX;ly=e.clientY});
-stage.addEventListener('pointerup',()=>{down=false;lastMove=performance.now()});stage.addEventListener('pointerenter',e=>{hovering=true;lx=e.clientX;ly=e.clientY;lastMove=performance.now();auto=false});stage.addEventListener('pointerleave',()=>{hovering=false;down=false;lastMove=performance.now()});
-stage.addEventListener('wheel',e=>{if(e.ctrlKey){e.preventDefault();tDist=Math.max(7.5,Math.min(18,tDist+e.deltaY*.012))}},{passive:false});
-const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=w<640?38:25;camera.updateProjectionMatrix();world.scale.setScalar(w<640?.78:1)};size();addEventListener('resize',size,{passive:true});
-let run=false,raf=0;const clock=new THREE.Clock();
-const step=()=>{if(!run)return;const t=clock.getElapsedTime();if(!down&&performance.now()-lastMove>900)auto=true;if(auto&&!down)tRotY-=.0035;if(!down&&Math.abs(velY)>.0004){tRotY+=velY;velY*=.94}
-rotY+=(tRotY-rotY)*.07;rotX+=(tRotX-rotX)*.07;dist+=(tDist-dist)*.08;
-camera.position.set(Math.sin(rotY)*Math.cos(rotX)*dist,Math.sin(rotX)*dist+1.1,Math.cos(rotY)*Math.cos(rotX)*dist);camera.lookAt(0,.15,0);
-lid.rotation.x=-.32+Math.sin(t*.8)*.025;plant.rotation.y=Math.sin(t*.6)*.06;moon.position.y=.85+Math.sin(t*.7)*.08;
-steam.forEach((s,i)=>{const p=((t*.35+i/7)%1);s.position.y=.35+p*1.05;s.position.x=-2.25+Math.sin(t*2+i)*.07*p;s.scale.setScalar(.6+p*1.5);s.material.opacity=.34*(1-p)});
-cards.forEach((c,i)=>{c.position.y=c.userData.y+Math.sin(t*1.1+c.userData.o)*.16;c.rotation.y=Math.sin(t*.7+i)*.35});
-bulb.material.color.setHSL(.13,1,night?.72+Math.sin(t*9)*.04:.62);
-renderer.render(scene,camera);raf=requestAnimationFrame(step)};
-new IntersectionObserver(es=>es.forEach(e=>{const on=e.isIntersecting&&!document.hidden;if(on&&!run){run=true;step()}else if(!on){run=false;cancelAnimationFrame(raf)}}),{rootMargin:'120px'}).observe(stage);
-document.addEventListener('visibilitychange',()=>{if(document.hidden){run=false;cancelAnimationFrame(raf)}});
-}catch(e){}}
+const R = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const heroRunway = document.querySelector('.heroRunway') || document.querySelector('.hero');
+if (heroRunway) {
+  try {
+    const THREE = await import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js');
+
+    /* Create dedicated standalone full-screen runway right after hero */
+    const runway = document.createElement('section');
+    runway.className = 'deskRunway';
+    runway.id = 'studio3d';
+    runway.setAttribute('data-ch', 'CH.02 — 3D Studio');
+    runway.setAttribute('aria-label', 'Full-screen interactive 3D studio desk and laptop');
+    runway.setAttribute('data-mode', 'day');
+
+    const stage = document.createElement('div');
+    stage.id = 'fxDeskStage';
+    stage.setAttribute('data-mode', 'day');
+    stage.innerHTML = [
+      '<div id="fxDeskVeil"></div>',
+      '<div id="fxDeskExitVeil"></div>',
+      '<div id="fxDeskHead">',
+      '  <div id="fxDeskEyebrow"><i id="fxDeskDot"></i><span>Chapter 02 · Interactive 3D Studio</span></div>',
+      '  <h2>Surafel\'s <em>Desk</em></h2>',
+      '  <p id="fxDeskSub">Scroll in to open the laptop and power up the room — drag anywhere to orbit.</p>',
+      '</div>',
+      '<div id="fxDeskBar" role="toolbar" aria-label="3D desk camera and lighting controls"></div>',
+      '<div id="fxDeskFoot">',
+      '  <div id="fxDeskPhaseBar"><span id="fxDeskPhase">Entrance</span><div id="fxDeskProg"><i></i></div><span id="fxDeskPct">0%</span></div>',
+      '  <div id="fxDeskHint">Drag to orbit · Ctrl + Scroll to zoom · Scroll to continue ↓</div>',
+      '</div>'
+    ].join('');
+    runway.appendChild(stage);
+    heroRunway.after(runway);
+
+    const canvas = document.createElement('canvas');
+    canvas.id = 'fxDeskCanvas';
+    stage.prepend(canvas);
+
+    /* Renderer with filmic tone mapping & soft shadows */
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.25));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    const scene = new THREE.Scene();
+    const DAY_BG = new THREE.Color('#EFE6D2');
+    const NIGHT_BG = new THREE.Color('#0D1017');
+    scene.background = DAY_BG.clone();
+    scene.fog = new THREE.FogExp2(DAY_BG.getHex(), 0.032);
+
+    /* Procedural studio environment reflection (zero network dependency) */
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envCanvas = document.createElement('canvas');
+    envCanvas.width = 256; envCanvas.height = 128;
+    const ex = envCanvas.getContext('2d');
+    const eg = ex.createLinearGradient(0, 0, 0, 128);
+    eg.addColorStop(0, '#fffaf0');
+    eg.addColorStop(0.45, '#e8dcc6');
+    eg.addColorStop(0.55, '#a8967c');
+    eg.addColorStop(1, '#584b3c');
+    ex.fillStyle = eg; ex.fillRect(0, 0, 256, 128);
+    ex.fillStyle = 'rgba(255,252,240,0.9)'; ex.fillRect(36, 14, 72, 26);
+    ex.fillStyle = 'rgba(180,215,255,0.65)'; ex.fillRect(156, 18, 62, 22);
+    const envTex = new THREE.CanvasTexture(envCanvas);
+    envTex.mapping = THREE.EquirectangularReflectionMapping;
+    envTex.colorSpace = THREE.SRGBColorSpace;
+    scene.environment = pmrem.fromEquirectangular(envTex).texture;
+    envTex.dispose(); pmrem.dispose();
+
+    const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 80);
+
+    /* Lighting rig: soft daylight + warm desk lamp + screen bounce */
+    const hemi = new THREE.HemisphereLight(0xFFFDF8, 0xBFA888, 1.05);
+    scene.add(hemi);
+    const keyLight = new THREE.DirectionalLight(0xFFF7E6, 2.15);
+    keyLight.position.set(7.5, 9.5, 6.2);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.camera.near = 2;
+    keyLight.shadow.camera.far = 26;
+    const sc = 6.8;
+    keyLight.shadow.camera.left = -sc; keyLight.shadow.camera.right = sc;
+    keyLight.shadow.camera.top = sc; keyLight.shadow.camera.bottom = -sc;
+    keyLight.shadow.bias = -0.0005;
+    keyLight.shadow.normalBias = 0.03;
+    scene.add(keyLight);
+
+    const rimLight = new THREE.DirectionalLight(0xBFD8FF, 0.58);
+    rimLight.position.set(-7.5, 5.2, -5.5);
+    scene.add(rimLight);
+
+    const lampLight = new THREE.PointLight(0xFFD28E, 1.6, 8.5, 1.6);
+    lampLight.position.set(-2.25, 1.25, -0.05);
+    lampLight.castShadow = false;
+    scene.add(lampLight);
+
+    const lapGlow = new THREE.PointLight(0x79C0FF, 0.85, 4.5, 2.0);
+    lapGlow.position.set(-1.05, 0.45, 0.55);
+    scene.add(lapGlow);
+
+    const monGlow = new THREE.PointLight(0x915EFF, 0.75, 5.2, 2.0);
+    monGlow.position.set(1.25, 1.05, -0.15);
+    scene.add(monGlow);
+
+    /* Procedural PBR texture builders */
+    const mkWoodTex = () => {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = '#6E472C'; g.fillRect(0, 0, 512, 256);
+      for (let i = 0; i < 420; i++) {
+        const y = Math.random() * 256;
+        const a = 0.04 + Math.random() * 0.14;
+        g.strokeStyle = i % 3 === 0 ? `rgba(42,24,14,${a})` : `rgba(148,98,62,${a})`;
+        g.lineWidth = 0.8 + Math.random() * 2.2;
+        g.beginPath(); g.moveTo(0, y);
+        const wave = (Math.random() - 0.5) * 8;
+        g.bezierCurveTo(170, y + wave, 340, y - wave, 512, y + (Math.random() - 0.5) * 4);
+        g.stroke();
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      return t;
+    };
+    const mkRugTex = () => {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = '#D9CEBA'; g.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y += 4) {
+        g.fillStyle = y % 8 === 0 ? 'rgba(120,104,84,0.12)' : 'rgba(255,252,244,0.16)';
+        g.fillRect(0, y, 256, 2);
+      }
+      for (let x = 0; x < 256; x += 6) {
+        g.fillStyle = 'rgba(90,74,56,0.06)';
+        g.fillRect(x, 0, 1, 256);
+      }
+      g.strokeStyle = 'rgba(23,21,18,0.16)'; g.lineWidth = 5;
+      g.beginPath(); g.arc(128, 128, 110, 0, Math.PI * 2); g.stroke();
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    };
+    const mkAluminumTex = () => {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = '#4B505A'; g.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y++) {
+        g.fillStyle = `rgba(255,255,255,${Math.random() * 0.04})`;
+        g.fillRect(0, y, 256, 1);
+      }
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    };
+    const mkMatTex = () => {
+      const c = document.createElement('canvas'); c.width = 512; c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = '#25262B'; g.fillRect(0, 0, 512, 256);
+      for (let i = 0; i < 6500; i++) {
+        g.fillStyle = `rgba(255,255,255,${Math.random() * 0.025})`;
+        g.fillRect(Math.random() * 512, Math.random() * 256, 2, 1);
+      }
+      g.strokeStyle = 'rgba(244,239,227,0.34)'; g.lineWidth = 2;
+      g.setLineDash([7, 5]);
+      g.strokeRect(10, 10, 492, 236);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    };
+
+    const woodTex = mkWoodTex();
+    const rugTex = mkRugTex();
+    const aluTex = mkAluminumTex();
+    const matTex = mkMatTex();
+
+    /* Grounding constants — every prop aligns cleanly with zero floating */
+    const FLOOR_Y = -2.40;
+    const RUG_TOP = -2.37;
+    const WOOD_Y = -0.20;
+    const MAT_TOP = -0.182;
+
+    const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.55, metalness: 0.12, ...o });
+    const box = (w, h, d, m, x = 0, y = 0, z = 0) => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), typeof m === 'number' ? M(m) : m);
+      mesh.position.set(x, y, z); mesh.castShadow = true; mesh.receiveShadow = true;
+      return mesh;
+    };
+    const cyl = (rt, rb, h, m, x = 0, y = 0, z = 0, seg = 32) => {
+      const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), typeof m === 'number' ? M(m) : m);
+      mesh.position.set(x, y, z); mesh.castShadow = true; mesh.receiveShadow = true;
+      return mesh;
+    };
+
+    const world = new THREE.Group();
+    scene.add(world);
+
+    /* Architectural floor & seamless studio wall */
+    const floorMat = M(0xE3D6BF, { roughness: 0.92, metalness: 0.0 });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(68, 68), floorMat);
+    floor.rotation.x = -Math.PI / 2; floor.position.y = FLOOR_Y; floor.receiveShadow = true;
+    world.add(floor);
+
+    const rug = new THREE.Mesh(new THREE.CylinderGeometry(4.2, 4.25, 0.03, 64), M(0xFFFFFF, { map: rugTex, roughness: 0.96, metalness: 0.0 }));
+    rug.position.set(0, FLOOR_Y + 0.015, 0.65); rug.receiveShadow = true;
+    world.add(rug);
+
+    const wallMat = M(0xF0E7D4, { roughness: 0.95, metalness: 0.0 });
+    const backWall = new THREE.Mesh(new THREE.PlaneGeometry(64, 24), wallMat);
+    backWall.position.set(0, 7.6, -3.28); backWall.receiveShadow = true;
+    world.add(backWall);
+
+    /* Acoustic fluted oak slat wall behind desk */
+    const slatBack = box(8.6, 5.4, 0.05, M(0x231C16, { roughness: 0.92 }), -0.35, 1.45, -3.24);
+    slatBack.castShadow = false;
+    world.add(slatBack);
+    const slatMat = M(0x9C6E46, { map: woodTex, roughness: 0.72, metalness: 0.04 });
+    for (let i = 0; i < 36; i++) {
+      const s = box(0.125, 5.38, 0.09, slatMat, -4.48 + i * 0.236, 1.45, -3.19);
+      s.castShadow = false; s.receiveShadow = true;
+      world.add(s);
+    }
+
+    /* Floating walnut wall shelf above desk */
+    const walnutMat = M(0x8B5C3B, { map: woodTex, roughness: 0.56, metalness: 0.06 });
+    const darkMetal = M(0x1E2026, { roughness: 0.34, metalness: 0.78 });
+    const brushedAlu = M(0x8A919C, { map: aluTex, roughness: 0.26, metalness: 0.82 });
+    const brassMat = M(0xC99E4E, { roughness: 0.28, metalness: 0.85 });
+
+    const shelf = box(5.4, 0.14, 0.68, walnutMat, -0.35, 3.05, -2.88);
+    world.add(shelf);
+    // Books on shelf
+    [['#0078BF', 0.14, 0.68, -2.35], ['#C24B3F', 0.12, 0.62, -2.20], ['#F4EFE3', 0.16, 0.72, -2.04], ['#00A95C', 0.12, 0.60, -1.88], ['#171512', 0.15, 0.70, -1.72]].forEach(([c, w, h, x]) => {
+      world.add(box(w, h, 0.44, M(parseInt(c.slice(1), 16), { roughness: 0.7 }), x, 3.12 + h / 2, -2.88));
+    });
+    // Small brass sculpture + mini pot on shelf
+    const shelfPot = cyl(0.18, 0.14, 0.32, M(0xE8E0D0, { roughness: 0.78 }), 1.55, 3.28, -2.85, 24);
+    world.add(shelfPot);
+    for (let i = 0; i < 6; i++) {
+      const a = (i / 6) * Math.PI * 2;
+      const lf = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.44, 6), M(i % 2 ? 0x2F7D55 : 0x1F654A, { roughness: 0.75 }));
+      lf.position.set(1.55 + Math.cos(a) * 0.1, 3.56, -2.85 + Math.sin(a) * 0.1);
+      lf.rotation.set(Math.sin(a) * 0.55, 0, Math.cos(a) * 0.55);
+      world.add(lf);
+    }
+    const brassOrb = new THREE.Mesh(new THREE.IcosahedronGeometry(0.22, 0), brassMat);
+    brassOrb.position.set(0.35, 3.34, -2.85); brassOrb.castShadow = true;
+    world.add(brassOrb);
+
+    /* Two framed museum prints using Surafel's ACTUAL local sketch assets */
+    const texLoader = new THREE.TextureLoader();
+    const mkFramedPrint = (url, fallbackTitle, accent, x, y, z) => {
+      const grp = new THREE.Group();
+      grp.position.set(x, y, z);
+      grp.add(box(1.78, 1.38, 0.1, M(0x282018, { roughness: 0.5 })));
+      const matBg = box(1.62, 1.22, 0.04, M(0xFFFDF8, { roughness: 0.95 }), 0, 0, 0.04);
+      matBg.castShadow = false; grp.add(matBg);
+      const fc = document.createElement('canvas'); fc.width = 512; fc.height = 384;
+      const fg = fc.getContext('2d');
+      fg.fillStyle = '#F7F2E8'; fg.fillRect(0, 0, 512, 384);
+      fg.strokeStyle = accent; fg.lineWidth = 6; fg.strokeRect(26, 26, 460, 332);
+      fg.fillStyle = '#171512'; fg.font = '900 44px sans-serif'; fg.textAlign = 'center';
+      fg.fillText(fallbackTitle, 256, 186);
+      fg.fillStyle = accent; fg.font = '700 18px monospace';
+      fg.fillText('VEXAMIA · SYSTEM ARCHIVE', 256, 232);
+      const artMat = new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(fc), roughness: 0.85, metalness: 0 });
+      const artPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.38, 1.0), artMat);
+      artPlane.position.set(0, 0, 0.066); grp.add(artPlane);
+      texLoader.load(url, (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace;
+        artMat.map = tex; artMat.needsUpdate = true;
+      }, undefined, () => {});
+      return grp;
+    };
+    world.add(mkFramedPrint('assets/vexamia-agent-01.jpg', 'AGENT OS', '#0B7285', -6.0, 2.05, -3.22));
+    world.add(mkFramedPrint('assets/vexamia-agent-02.jpg', 'SAFETY CORE', '#5E3A8C', -6.0, 0.35, -3.22));
+
+    /* Architectural mullioned window on the right wall */
+    const winGrp = new THREE.Group();
+    winGrp.position.set(5.95, 1.9, -3.20);
+    const skyCanvas = document.createElement('canvas'); skyCanvas.width = 256; skyCanvas.height = 384;
+    const skyCtx = skyCanvas.getContext('2d');
+    const skyTex = new THREE.CanvasTexture(skyCanvas);
+    skyTex.colorSpace = THREE.SRGBColorSpace;
+    const drawSky = (nightAmt) => {
+      const g = skyCtx.createLinearGradient(0, 0, 0, 384);
+      if (nightAmt < 0.5) {
+        g.addColorStop(0, '#9ECBE8'); g.addColorStop(0.55, '#E9DEC8'); g.addColorStop(1, '#F6E6C6');
+      } else {
+        g.addColorStop(0, '#070B18'); g.addColorStop(0.6, '#141B36'); g.addColorStop(1, '#262348');
+      }
+      skyCtx.fillStyle = g; skyCtx.fillRect(0, 0, 256, 384);
+      if (nightAmt >= 0.45) {
+        skyCtx.fillStyle = 'rgba(255,248,220,0.85)';
+        for (let i = 0; i < 28; i++) {
+          const sx = (i * 97) % 244 + 6, sy = (i * 53) % 240 + 8;
+          skyCtx.beginPath(); skyCtx.arc(sx, sy, (i % 3 === 0 ? 1.8 : 1.0), 0, 6.283); skyCtx.fill();
+        }
+        skyCtx.fillStyle = '#FFE9A3';
+        skyCtx.beginPath(); skyCtx.arc(178, 86, 26, 0, 6.283); skyCtx.fill();
+        skyCtx.fillStyle = '#111830';
+        skyCtx.beginPath(); skyCtx.arc(189, 79, 23, 0, 6.283); skyCtx.fill();
+      } else {
+        const sun = skyCtx.createRadialGradient(178, 110, 8, 178, 110, 120);
+        sun.addColorStop(0, 'rgba(255,250,224,0.95)'); sun.addColorStop(1, 'rgba(255,235,190,0)');
+        skyCtx.fillStyle = sun; skyCtx.fillRect(0, 0, 256, 384);
+      }
+      skyTex.needsUpdate = true;
+    };
+    drawSky(0);
+    const winGlass = new THREE.Mesh(new THREE.PlaneGeometry(2.65, 3.85), new THREE.MeshBasicMaterial({ map: skyTex }));
+    winGlass.position.z = 0.01; winGrp.add(winGlass);
+    const frameMat = M(0xF6F0E4, { roughness: 0.65 });
+    winGrp.add(box(2.9, 0.16, 0.18, frameMat, 0, 1.98, 0.05));
+    winGrp.add(box(2.9, 0.2, 0.24, frameMat, 0, -1.98, 0.08));
+    winGrp.add(box(0.16, 4.12, 0.18, frameMat, -1.37, 0, 0.05));
+    winGrp.add(box(0.16, 4.12, 0.18, frameMat, 1.37, 0, 0.05));
+    winGrp.add(box(0.08, 3.9, 0.1, frameMat, 0, 0, 0.06));
+    winGrp.add(box(2.65, 0.08, 0.1, frameMat, 0, 0.35, 0.06));
+    world.add(winGrp);
+
+    /* Main walnut desk with pedestal drawers & steel trestle */
+    const desk = new THREE.Group();
+    world.add(desk);
+    desk.add(box(8.2, 0.22, 3.4, walnutMat, 0, WOOD_Y - 0.11, 0));
+    desk.add(box(8.24, 0.04, 3.44, darkMetal, 0, WOOD_Y - 0.21, 0));
+    // Left drawer cabinet (grounded to FLOOR_Y = -2.40)
+    const cabH = (WOOD_Y - 0.22) - FLOOR_Y;
+    const cabY = FLOOR_Y + cabH / 2;
+    desk.add(box(1.88, cabH, 2.86, M(0x22242A, { roughness: 0.55, metalness: 0.25 }), -2.92, cabY, 0));
+    [0.54, 0.0, -0.54].forEach((dy) => {
+      desk.add(box(1.74, 0.44, 0.06, M(0x2E3138, { roughness: 0.48 }), -2.92, cabY + dy, 1.44));
+      desk.add(box(0.76, 0.045, 0.06, brassMat, -2.92, cabY + dy + 0.02, 1.49));
+    });
+    // Right steel architectural legs (flush at FLOOR_Y)
+    [-1.22, 1.22].forEach((zOff) => {
+      desk.add(box(0.14, cabH, 0.14, darkMetal, 3.55, cabY, zOff));
+      desk.add(cyl(0.08, 0.09, 0.04, brassMat, 3.55, FLOOR_Y + 0.02, zOff, 18));
+    });
+    desk.add(box(0.14, 0.10, 2.56, darkMetal, 3.55, FLOOR_Y + 0.34, 0));
+    desk.add(box(0.14, 0.10, 2.56, darkMetal, 3.55, WOOD_Y - 0.34, 0));
+    // Rear crossbar & cable tray
+    desk.add(box(5.6, 0.16, 0.08, darkMetal, 0.72, WOOD_Y - 0.42, -1.25));
+    desk.add(box(4.8, 0.22, 0.32, M(0x181A1F, { roughness: 0.65 }), 0.72, WOOD_Y - 0.52, -1.02));
+
+    /* Stitched felt desk mat */
+    const deskMat = box(5.2, 0.018, 2.15, M(0xFFFFFF, { map: matTex, roughness: 0.92, metalness: 0.0 }), 0.1, WOOD_Y + 0.009, 0.18);
+    deskMat.castShadow = false;
+    world.add(deskMat);
+
+    /* Animated high-DPI canvas screens */
+    const lapCanvas = document.createElement('canvas'); lapCanvas.width = 960; lapCanvas.height = 600;
+    const lapCtx = lapCanvas.getContext('2d');
+    const lapTex = new THREE.CanvasTexture(lapCanvas);
+    lapTex.colorSpace = THREE.SRGBColorSpace;
+    const drawLaptopScreen = (t) => {
+      const g = lapCtx;
+      g.fillStyle = '#0B0E14'; g.fillRect(0, 0, 960, 600);
+      // Title bar
+      g.fillStyle = '#141923'; g.fillRect(0, 0, 960, 48);
+      ['#FF48B0', '#FFE800', '#00A95C'].forEach((col, i) => {
+        g.fillStyle = col; g.beginPath(); g.arc(32 + i * 28, 24, 8, 0, 6.283); g.fill();
+      });
+      g.fillStyle = '#C9D1D9'; g.font = '700 18px "Space Mono",monospace';
+      g.fillText('portfolio.config.ts  —  SURAFEL OS', 132, 30);
+      // Sidebar
+      g.fillStyle = '#10141D'; g.fillRect(0, 48, 195, 552);
+      ['src/', '  hero-stage.ts', '  desk-studio.ts', '  mptc-campus.ts', '  vexamia-agent.py', 'assets/', '  agent-01.jpg', '  agent-02.jpg'].forEach((f, i) => {
+        g.fillStyle = i === 2 ? '#FFE800' : '#7A8699';
+        g.font = '15px monospace'; g.fillText(f, 20, 96 + i * 32);
+      });
+      // Code lines
+      const lines = [
+        ['01', 'import { Studio, Lighting, Orbit } from "three";', '#8B949E'],
+        ['02', '', ''],
+        ['03', 'export const surafel = {', '#FF79C6'],
+        ['04', '  name: "Surafel Yosef",', '#A5D6FF'],
+        ['05', '  brand: "VEXAMIA · CEO",', '#FFE800'],
+        ['06', '  base: "Addis Ababa, ET",', '#7EE787'],
+        ['07', '  stack: ["React", "Next", "Node", "SQL"],', '#79C0FF'],
+        ['08', '  agentTools: 85,', '#FFA657'],
+        ['09', '  ship: () => "extraordinary"', '#7EE787'],
+        ['10', '};', '#FF79C6'],
+        ['11', '', ''],
+        ['12', '// live status: 60fps · WebGL · ACES Filmic', '#6E7681']
+      ];
+      lines.forEach(([ln, txt, col], i) => {
+        g.fillStyle = '#3B4454'; g.font = '17px monospace'; g.fillText(ln, 218, 98 + i * 36);
+        if (txt) { g.fillStyle = col; g.fillText(txt, 258, 98 + i * 36); }
+      });
+      if (Math.floor(t * 2) % 2 === 0) {
+        g.fillStyle = '#FFE800'; g.fillRect(542, 368, 12, 24);
+      }
+      // Mini status terminal footer
+      g.fillStyle = '#111622'; g.fillRect(195, 514, 765, 86);
+      g.fillStyle = '#00A95C'; g.font = '700 17px monospace';
+      g.fillText('✓ READY  built in ' + (142 + Math.floor(Math.sin(t) * 6)) + 'ms  ·  0 errors  ·  17 entries synced', 224, 563);
+      lapTex.needsUpdate = true;
+    };
+
+    const monCanvas = document.createElement('canvas'); monCanvas.width = 1024; monCanvas.height = 576;
+    const monCtx = monCanvas.getContext('2d');
+    const monTex = new THREE.CanvasTexture(monCanvas);
+    monTex.colorSpace = THREE.SRGBColorSpace;
+    const drawMonitorScreen = (t) => {
+      const g = monCtx;
+      g.fillStyle = '#0A0D14'; g.fillRect(0, 0, 1024, 576);
+      // Top nav
+      g.fillStyle = '#131826'; g.fillRect(0, 0, 1024, 54);
+      g.fillStyle = '#FFE800'; g.font = '900 20px sans-serif'; g.fillText('VEXAMIA', 28, 34);
+      g.fillStyle = '#8B949E'; g.font = '600 15px monospace'; g.fillText('WINDOWS AGENT · CONTROL CENTER · LIVE', 136, 33);
+      g.fillStyle = '#00A95C'; g.beginPath(); g.arc(980, 27, 7, 0, 6.283); g.fill();
+      // Three KPI cards
+      const kpis = [['85', 'AI TOOLS ONLINE', '#00A95C'], ['16', 'CORE MODULES', '#0078BF'], ['17', 'PORTFOLIO PLATES', '#FF48B0']];
+      kpis.forEach(([num, lab, col], i) => {
+        const bx = 28 + i * 328;
+        g.fillStyle = '#131926'; g.fillRect(bx, 78, 304, 134);
+        g.fillStyle = col; g.fillRect(bx, 78, 304, 5);
+        g.fillStyle = '#F4EFE3'; g.font = '900 54px sans-serif'; g.fillText(num, bx + 22, 152);
+        g.fillStyle = '#8B949E'; g.font = '700 14px monospace'; g.fillText(lab, bx + 24, 186);
+      });
+      // Live animated waveform panel
+      g.fillStyle = '#121825'; g.fillRect(28, 236, 624, 298);
+      g.fillStyle = '#C9D1D9'; g.font = '700 15px monospace'; g.fillText('SYSTEM TELEMETRY  ·  REAL-TIME STREAM', 52, 272);
+      g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 1;
+      for (let y = 310; y < 500; y += 44) { g.beginPath(); g.moveTo(52, y); g.lineTo(628, y); g.stroke(); }
+      [['#00A95C', 0.0, 22], ['#0078BF', 1.4, 30], ['#FFE800', 2.8, 16]].forEach(([col, ph, amp]) => {
+        g.strokeStyle = col; g.lineWidth = 3.5; g.beginPath();
+        for (let i = 0; i <= 48; i++) {
+          const px = 52 + (i / 48) * 576;
+          const py = 408 + Math.sin(i * 0.28 + t * 1.9 + ph) * amp + Math.cos(i * 0.6 - t * 1.1 + ph) * (amp * 0.45);
+          if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+        }
+        g.stroke();
+      });
+      // Right activity feed
+      g.fillStyle = '#121825'; g.fillRect(676, 236, 320, 298);
+      g.fillStyle = '#C9D1D9'; g.font = '700 15px monospace'; g.fillText('ACTIVE MODULES', 698, 272);
+      ['▸ diagnostics.py  OK', '▸ dpapi_vault.py  LOCKED', '▸ rollback_db.py  READY', '▸ mptc_portal.ts  LIVE', '▸ github_pages    200', '▸ policy_gate     SAFE'].forEach((row, i) => {
+        g.fillStyle = i % 2 === 0 ? '#7EE787' : '#A5D6FF';
+        g.font = '14px monospace'; g.fillText(row, 698, 322 + i * 34);
+      });
+      monTex.needsUpdate = true;
+    };
+    drawLaptopScreen(0);
+    drawMonitorScreen(0);
+
+    /* Sleek aluminum Laptop sitting flush on MAT_TOP */
+    const laptop = new THREE.Group();
+    laptop.position.set(-1.12, MAT_TOP + 0.04, 0.28);
+    laptop.rotation.y = 0.28;
+    world.add(laptop);
+    // Rubber feet + chamfered aluminum deck
+    laptop.add(box(2.54, 0.08, 1.74, brushedAlu, 0, 0, 0));
+    // Recessed keyboard well
+    laptop.add(box(2.18, 0.02, 0.88, M(0x16191F, { roughness: 0.7 }), 0, 0.036, -0.18));
+    // Backlit keycaps
+    const keyMat = M(0x22262E, { roughness: 0.45, metalness: 0.25 });
+    const keyAccent = M(0xFF48B0, { emissive: 0x551238, emissiveIntensity: 0.45, roughness: 0.4 });
+    for (let r = 0; r < 5; r++) {
+      for (let c = 0; c < 12; c++) {
+        const isAcc = (r === 0 && c === 0) || (r === 2 && c === 11);
+        const k = box(0.145, 0.022, 0.135, isAcc ? keyAccent : keyMat, -0.95 + c * 0.172, 0.052, -0.52 + r * 0.168);
+        k.castShadow = false;
+        laptop.add(k);
+      }
+    }
+    // Glass trackpad
+    laptop.add(box(0.84, 0.012, 0.50, M(0x3D424D, { roughness: 0.18, metalness: 0.65 }), 0, 0.04, 0.54));
+    // Hinge barrel
+    const hinge = cyl(0.042, 0.042, 1.88, darkMetal, 0, 0.05, -0.84, 20);
+    hinge.rotation.z = Math.PI / 2;
+    laptop.add(hinge);
+
+    // Lid group hinged at rear edge — +1.50 rad = closed flat on deck, -0.26 rad = wide open
+    const lid = new THREE.Group();
+    lid.position.set(0, 0.05, -0.85);
+    lid.rotation.x = R ? -0.26 : 1.48;
+    laptop.add(lid);
+    lid.add(box(2.54, 1.66, 0.06, brushedAlu, 0, 0.83, 0));
+    lid.add(box(2.44, 1.56, 0.018, M(0x0E1015, { roughness: 0.25, metalness: 0.35 }), 0, 0.83, 0.032));
+    const lapScreenMat = new THREE.MeshBasicMaterial({ map: lapTex, color: 0xFFFFFF });
+    const lapScreen = new THREE.Mesh(new THREE.PlaneGeometry(2.30, 1.42), lapScreenMat);
+    lapScreen.position.set(0, 0.84, 0.043);
+    lid.add(lapScreen);
+    // Tiny webcam indicator dot on bezel
+    const camDot = new THREE.Mesh(new THREE.CircleGeometry(0.018, 12), new THREE.MeshBasicMaterial({ color: 0x3A4556 }));
+    camDot.position.set(0, 1.57, 0.044); lid.add(camDot);
+    // Minimal engraved emblem on lid back
+    const lidBadge = new THREE.Mesh(new THREE.CircleGeometry(0.14, 28), M(0xD8D1C4, { metalness: 0.9, roughness: 0.18 }));
+    lidBadge.position.set(0, 0.84, -0.033); lidBadge.rotation.y = Math.PI;
+    lid.add(lidBadge);
+
+    /* Ultrawide External Studio Monitor flush on MAT_TOP */
+    const mon = new THREE.Group();
+    mon.position.set(1.28, MAT_TOP, -0.70);
+    mon.rotation.y = -0.18;
+    world.add(mon);
+    mon.add(box(1.16, 0.045, 0.72, brushedAlu, 0, 0.0225, 0));
+    const neck = box(0.26, 1.18, 0.075, brushedAlu, 0, 0.62, -0.12);
+    neck.rotation.x = -0.08; mon.add(neck);
+    // Monitor frame
+    mon.add(box(3.72, 2.10, 0.085, darkMetal, 0, 1.72, 0.02));
+    const monScreenMat = new THREE.MeshBasicMaterial({ map: monTex, color: 0xFFFFFF });
+    const monScreen = new THREE.Mesh(new THREE.PlaneGeometry(3.52, 1.92), monScreenMat);
+    monScreen.position.set(0, 1.72, 0.066);
+    mon.add(monScreen);
+    // Minimal chin indicator LED
+    const monLed = new THREE.Mesh(new THREE.SphereGeometry(0.02, 10, 10), new THREE.MeshBasicMaterial({ color: 0x00A95C }));
+    monLed.position.set(0, 0.71, 0.068); mon.add(monLed);
+
+    /* Mechanical 75% Keyboard flush on MAT_TOP */
+    const kb = new THREE.Group();
+    kb.position.set(1.24, MAT_TOP + 0.032, 0.56);
+    kb.rotation.y = -0.08;
+    world.add(kb);
+    kb.add(box(2.12, 0.064, 0.74, M(0x282B33, { roughness: 0.38, metalness: 0.45 }), 0, 0, 0));
+    const creamKey = M(0xF0EAE0, { roughness: 0.52 });
+    const inkKey = M(0x1E2129, { roughness: 0.48 });
+    const yellowKey = M(0xFFE800, { roughness: 0.45 });
+    const blueKey = M(0x0078BF, { roughness: 0.45 });
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 12; c++) {
+        let km = creamKey;
+        if (r === 0 && c === 0) km = keyAccent;
+        else if (r === 3 && c === 11) km = yellowKey;
+        else if (r === 2 && c === 11) km = blueKey;
+        else if (c === 0 || c === 11) km = inkKey;
+        const cap = box(0.138, 0.036, 0.132, km, -0.92 + c * 0.167, 0.048, -0.24 + r * 0.16);
+        cap.castShadow = false;
+        kb.add(cap);
+      }
+    }
+
+    /* Wireless Ergonomic Mouse flush on MAT_TOP */
+    const mouse = new THREE.Mesh(new THREE.SphereGeometry(0.19, 28, 20), M(0x1F2229, { roughness: 0.32, metalness: 0.25 }));
+    mouse.scale.set(0.95, 0.52, 1.48);
+    mouse.position.set(2.58, MAT_TOP + 0.092, 0.58);
+    mouse.castShadow = true;
+    world.add(mouse);
+
+    /* Dual Studio Monitor Speakers flush on WOOD_Y */
+    const mkSpeaker = (x, z, rotY) => {
+      const sp = new THREE.Group();
+      sp.position.set(x, WOOD_Y, z);
+      sp.rotation.y = rotY;
+      sp.add(box(0.68, 1.06, 0.64, darkMetal, 0, 0.53, 0));
+      sp.add(box(0.60, 0.96, 0.04, M(0x8C6040, { roughness: 0.65 }), 0, 0.53, 0.315));
+      const woofer = new THREE.Mesh(new THREE.TorusGeometry(0.19, 0.028, 12, 32), brassMat);
+      woofer.position.set(0, 0.36, 0.34); sp.add(woofer);
+      const cone = cyl(0.16, 0.08, 0.06, M(0x121419, { roughness: 0.55 }), 0, 0.36, 0.325, 24);
+      cone.rotation.x = Math.PI / 2; sp.add(cone);
+      const tw = new THREE.Mesh(new THREE.SphereGeometry(0.068, 20, 16), M(0x282C35, { metalness: 0.5, roughness: 0.3 }));
+      tw.position.set(0, 0.78, 0.34); sp.add(tw);
+      return sp;
+    };
+    world.add(mkSpeaker(-3.45, -1.04, 0.36));
+    world.add(mkSpeaker(3.45, -1.04, -0.36));
+
+    /* Articulated Architect Desk Lamp flush on WOOD_Y */
+    const lamp = new THREE.Group();
+    lamp.position.set(-3.72, WOOD_Y, -0.62);
+    lamp.rotation.y = -0.22;
+    world.add(lamp);
+    lamp.add(cyl(0.36, 0.42, 0.085, darkMetal, 0, 0.0425, 0, 32));
+    const arm1 = cyl(0.036, 0.036, 1.48, darkMetal, 0.24, 0.72, 0, 16);
+    arm1.rotation.z = -0.32; lamp.add(arm1);
+    const lampJoint = new THREE.Mesh(new THREE.SphereGeometry(0.065, 16, 16), brassMat);
+    lampJoint.position.set(0.46, 1.42, 0);
+    lamp.add(lampJoint);
+    const arm2 = cyl(0.032, 0.032, 1.18, darkMetal, 0.88, 1.72, 0, 16);
+    arm2.rotation.z = 1.02; lamp.add(arm2);
+    const shadeMat = M(0x1E2127, { side: THREE.DoubleSide, roughness: 0.35, metalness: 0.5 });
+    const shade = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.46, 32, 1, true), shadeMat);
+    shade.position.set(1.36, 1.88, 0); shade.rotation.z = 0.58; shade.castShadow = true;
+    lamp.add(shade);
+    const bulbMat = new THREE.MeshBasicMaterial({ color: 0xFFE8B0 });
+    const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 20, 20), bulbMat);
+    bulb.position.set(1.48, 1.76, 0); lamp.add(bulb);
+    const coneGlowMat = new THREE.MeshBasicMaterial({ color: 0xFFD990, transparent: true, opacity: 0.03, side: THREE.DoubleSide, depthWrite: false });
+    const lightCone = new THREE.Mesh(new THREE.ConeGeometry(1.15, 1.9, 28, 1, true), coneGlowMat);
+    lightCone.position.set(1.78, 0.92, 0); lightCone.rotation.z = 0.22;
+    lamp.add(lightCone);
+
+    /* Headphones on minimal aluminum stand flush on WOOD_Y */
+    const hpStand = new THREE.Group();
+    hpStand.position.set(-2.35, WOOD_Y, -1.06);
+    hpStand.rotation.y = 0.28;
+    world.add(hpStand);
+    hpStand.add(cyl(0.24, 0.26, 0.05, darkMetal, 0, 0.025, 0, 28));
+    hpStand.add(cyl(0.026, 0.026, 0.92, brushedAlu, 0, 0.49, 0, 14));
+    const arch = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.036, 12, 32, Math.PI), darkMetal);
+    arch.position.set(0, 0.72, 0); arch.castShadow = true; hpStand.add(arch);
+    [-0.27, 0.27].forEach((ox) => {
+      const cup = cyl(0.14, 0.14, 0.11, M(0x262932, { roughness: 0.4 }), ox, 0.64, 0, 24);
+      cup.rotation.z = Math.PI / 2; hpStand.add(cup);
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.012, 8, 24), brassMat);
+      ring.position.set(ox + (ox > 0 ? 0.06 : -0.06), 0.64, 0); ring.rotation.y = Math.PI / 2;
+      hpStand.add(ring);
+    });
+
+    /* Ceramic Coffee Mug + Coaster + Wispy Steam */
+    const mug = new THREE.Group();
+    mug.position.set(-3.08, WOOD_Y, 0.88);
+    world.add(mug);
+    mug.add(cyl(0.32, 0.32, 0.025, M(0xA67C52, { roughness: 0.88 }), 0, 0.0125, 0, 28));
+    mug.add(cyl(0.22, 0.19, 0.42, M(0xF6F1E6, { roughness: 0.28 }), 0, 0.235, 0, 28));
+    mug.add(cyl(0.19, 0.19, 0.03, M(0x3B2314, { roughness: 0.2 }), 0, 0.432, 0, 24));
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.032, 12, 24), M(0xF6F1E6, { roughness: 0.28 }));
+    handle.position.set(0.23, 0.24, 0); handle.castShadow = true; mug.add(handle);
+    const steam = [];
+    for (let i = 0; i < 7; i++) {
+      const sp = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), new THREE.MeshBasicMaterial({ color: 0xFFFFFF, transparent: true, opacity: 0.24, depthWrite: false }));
+      sp.position.set(-3.08, WOOD_Y + 0.55 + i * 0.12, 0.88);
+      world.add(sp); steam.push(sp);
+    }
+
+    /* Smartphone on MagSafe stand flush on WOOD_Y */
+    const phStand = new THREE.Group();
+    phStand.position.set(2.96, WOOD_Y, -0.18);
+    phStand.rotation.y = -0.52;
+    world.add(phStand);
+    phStand.add(cyl(0.19, 0.21, 0.032, brushedAlu, 0, 0.016, 0, 24));
+    const stem = box(0.06, 0.42, 0.04, brushedAlu, 0, 0.22, -0.06); stem.rotation.x = -0.32; phStand.add(stem);
+    const ph = box(0.38, 0.72, 0.042, darkMetal, 0, 0.46, 0.02); ph.rotation.x = -0.32; phStand.add(ph);
+    const phSc = new THREE.Mesh(new THREE.PlaneGeometry(0.33, 0.65), new THREE.MeshBasicMaterial({ color: 0x162447 }));
+    phSc.position.set(0, 0.46, 0.044); phSc.rotation.x = -0.32; phStand.add(phSc);
+
+    /* Stacked hardcover books flush on WOOD_Y */
+    [['#0078BF', 0.0, 0.0], ['#C24B3F', 0.135, 0.16], ['#F4EFE3', 0.27, -0.12]].forEach(([col, dy, ry]) => {
+      const b = box(0.96, 0.13, 0.72, M(parseInt(col.slice(1), 16), { roughness: 0.72 }), 3.36, WOOD_Y + 0.065 + dy, 0.92);
+      b.rotation.y = ry; world.add(b);
+    });
+
+    /* Indoor potted plant on walnut floor stand (right side, flush at FLOOR_Y) */
+    const floorPlant = new THREE.Group();
+    floorPlant.position.set(5.15, FLOOR_Y, -1.25);
+    world.add(floorPlant);
+    // Mid-century wooden stand legs
+    for (let i = 0; i < 4; i++) {
+      const a = (i / 4) * Math.PI * 2 + Math.PI / 4;
+      floorPlant.add(cyl(0.045, 0.036, 0.72, walnutMat, Math.cos(a) * 0.42, 0.36, Math.sin(a) * 0.42, 12));
+    }
+    floorPlant.add(cyl(0.48, 0.42, 0.72, M(0xEFE8DA, { roughness: 0.75 }), 0, 0.92, 0, 28));
+    floorPlant.add(cyl(0.43, 0.43, 0.06, M(0x2D2016, { roughness: 0.95 }), 0, 1.28, 0, 24));
+    for (let i = 0; i < 11; i++) {
+      const a = (i / 11) * Math.PI * 2;
+      const rad = 0.24 + (i % 3) * 0.14;
+      const stemH = 0.72 + (i % 4) * 0.22;
+      const lf = new THREE.Mesh(new THREE.SphereGeometry(0.24, 14, 10), M(i % 2 ? 0x1F6D48 : 0x2F855A, { roughness: 0.65 }));
+      lf.scale.set(0.85, 0.12, 1.45);
+      lf.position.set(Math.cos(a) * rad, 1.38 + stemH * 0.72, Math.sin(a) * rad);
+      lf.rotation.set(Math.sin(a) * 0.5, a, Math.cos(a) * 0.35);
+      lf.castShadow = true; floorPlant.add(lf);
+    }
+
+    /* Ergonomic Studio Chair flush on RUG_TOP */
+    const chair = new THREE.Group();
+    chair.position.set(0.18, RUG_TOP, 2.55);
+    chair.rotation.y = Math.PI + 0.22;
+    world.add(chair);
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2;
+      const leg = box(0.92, 0.075, 0.11, darkMetal, Math.cos(a) * 0.42, 0.18, Math.sin(a) * 0.42);
+      leg.rotation.y = -a; chair.add(leg);
+      const wh = cyl(0.085, 0.085, 0.07, M(0x141518, { roughness: 0.5 }), Math.cos(a) * 0.84, 0.085, Math.sin(a) * 0.84, 18);
+      wh.rotation.x = Math.PI / 2; chair.add(wh);
+    }
+    chair.add(cyl(0.085, 0.095, 1.06, brushedAlu, 0, 0.70, 0, 20));
+    const seatMat = M(0x3B2B5C, { roughness: 0.82 });
+    chair.add(box(1.52, 0.16, 1.38, seatMat, 0, 1.28, 0));
+    const backrest = box(1.38, 1.72, 0.14, M(0x2F234B, { roughness: 0.86 }), 0, 2.26, -0.66);
+    backrest.rotation.x = -0.10; chair.add(backrest);
+    const headrest = box(0.84, 0.34, 0.13, seatMat, 0, 3.24, -0.74);
+    chair.add(headrest);
+    [-0.78, 0.78].forEach((ax) => {
+      chair.add(box(0.08, 0.52, 0.08, darkMetal, ax, 1.56, -0.05));
+      chair.add(box(0.14, 0.06, 0.68, darkMetal, ax, 1.84, 0.04));
+    });
+
+    /* Subtle ambient dust motes drifting in studio light */
+    const moteCount = 90;
+    const motePos = new Float32Array(moteCount * 3);
+    for (let i = 0; i < moteCount; i++) {
+      motePos[i * 3] = (Math.random() - 0.5) * 14;
+      motePos[i * 3 + 1] = -1.5 + Math.random() * 6.5;
+      motePos[i * 3 + 2] = -2.6 + Math.random() * 6.2;
+    }
+    const moteGeo = new THREE.BufferGeometry();
+    moteGeo.setAttribute('position', new THREE.BufferAttribute(motePos, 3));
+    const moteMat = new THREE.PointsMaterial({ color: 0xFFE8B0, size: 0.055, transparent: true, opacity: 0.55, depthWrite: false });
+    const motes = new THREE.Points(moteGeo, moteMat);
+    world.add(motes);
+
+    /* Controls & camera presets */
+    const presets = {
+      OVERVIEW: [-0.34, 0.14, 11.4, 0.0, 0.42],
+      LAPTOP:   [-0.62, 0.18, 6.2, -1.05, 0.48],
+      MONITOR:  [0.36, 0.08, 6.8, 1.25, 1.22],
+      FRONT:    [0.0, 0.10, 10.6, 0.0, 0.58],
+      TOP:      [-0.18, 0.68, 12.6, 0.0, 0.10]
+    };
+    const bar = stage.querySelector('#fxDeskBar');
+    bar.addEventListener('pointerdown', (e) => e.stopPropagation());
+    let activePreset = 'OVERVIEW';
+    let manualMode = false, manualUntil = 0;
+    let rotY = -0.34, rotX = 0.14, dist = 11.4, lookX = 0.0, lookY = 0.42;
+    let tRotY = -0.34, tRotX = 0.14, tDist = 11.4, tLookX = 0.0, tLookY = 0.42;
+    let hoverX = 0, hoverY = 0;
+    let nightTarget = 0, nightAmt = 0;
+
+    const setPresetActive = (key) => {
+      activePreset = key;
+      bar.querySelectorAll('button[data-view]').forEach(b => {
+        const on = b.dataset.view === key;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    };
+
+    Object.keys(presets).forEach((k) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.dataset.view = k; b.textContent = k;
+      b.classList.toggle('on', k === 'OVERVIEW');
+      b.setAttribute('aria-pressed', k === 'OVERVIEW' ? 'true' : 'false');
+      b.onclick = (e) => {
+        e.stopPropagation();
+        [tRotY, tRotX, tDist, tLookX, tLookY] = presets[k];
+        manualMode = true; manualUntil = performance.now() + 9000;
+        setPresetActive(k);
+      };
+      bar.appendChild(b);
+    });
+
+    const sep = document.createElement('span'); sep.className = 'deskSep'; bar.appendChild(sep);
+
+    const nightBtn = document.createElement('button');
+    nightBtn.type = 'button'; nightBtn.textContent = 'NIGHT';
+    nightBtn.setAttribute('aria-pressed', 'false');
+    nightBtn.onclick = (e) => {
+      e.stopPropagation();
+      nightTarget = nightTarget > 0.5 ? 0 : 1;
+      const isNight = nightTarget > 0.5;
+      nightBtn.textContent = isNight ? 'DAY' : 'NIGHT';
+      nightBtn.classList.toggle('on', isNight);
+      nightBtn.setAttribute('aria-pressed', isNight ? 'true' : 'false');
+      stage.setAttribute('data-mode', isNight ? 'night' : 'day');
+      runway.setAttribute('data-mode', isNight ? 'night' : 'day');
+      drawSky(nightTarget);
+    };
+    bar.appendChild(nightBtn);
+
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button'; resetBtn.textContent = 'RESET';
+    resetBtn.onclick = (e) => {
+      e.stopPropagation();
+      manualMode = false;
+      setPresetActive('OVERVIEW');
+      [tRotY, tRotX, tDist, tLookX, tLookY] = presets.OVERVIEW;
+    };
+    bar.appendChild(resetBtn);
+
+    /* Fixed pointer interaction: orbit ONLY while dragging, gentle parallax on hover */
+    let dragging = false, lx = 0, ly = 0, velY = 0;
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      dragging = true; manualMode = true; manualUntil = performance.now() + 12000;
+      lx = e.clientX; ly = e.clientY;
+      stage.setPointerCapture(e.pointerId);
+    });
+    stage.addEventListener('pointermove', (e) => {
+      const rect = stage.getBoundingClientRect();
+      hoverX = (e.clientX - rect.left) / Math.max(1, rect.width) - 0.5;
+      hoverY = (e.clientY - rect.top) / Math.max(1, rect.height) - 0.5;
+      if (!dragging) return;
+      const dx = e.clientX - lx, dy = e.clientY - ly;
+      velY = -dx * 0.0055;
+      tRotY = Math.max(-1.15, Math.min(1.15, tRotY + velY));
+      tRotX = Math.max(0.02, Math.min(0.86, tRotX + dy * 0.0038));
+      lx = e.clientX; ly = e.clientY;
+      manualUntil = performance.now() + 12000;
+    });
+    ['pointerup', 'pointercancel'].forEach(ev => stage.addEventListener(ev, () => { dragging = false; }));
+    stage.addEventListener('pointerleave', () => { dragging = false; hoverX = 0; hoverY = 0; });
+    stage.addEventListener('wheel', (e) => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      manualMode = true; manualUntil = performance.now() + 12000;
+      tDist = Math.max(5.4, Math.min(19.5, tDist + e.deltaY * 0.012));
+    }, { passive: false });
+
+    const resize = () => {
+      const w = stage.clientWidth || innerWidth;
+      const h = stage.clientHeight || innerHeight;
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h;
+      camera.fov = w < 640 ? 48 : w < 980 ? 35 : 28;
+      camera.updateProjectionMatrix();
+      world.scale.setScalar(w < 640 ? 0.64 : w < 980 ? 0.88 : 1.0);
+    };
+    resize();
+    addEventListener('resize', resize, { passive: true });
+
+    /* Helpers */
+    const clamp01 = (v) => Math.min(1, Math.max(0, v));
+    const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    const deskHead = stage.querySelector('#fxDeskHead');
+    const deskProg = stage.querySelector('#fxDeskProg i');
+    const deskPhase = stage.querySelector('#fxDeskPhase');
+    const deskPct = stage.querySelector('#fxDeskPct');
+    const exitVeil = stage.querySelector('#fxDeskExitVeil');
+
+    let dp = R ? 0.5 : 0;
+    let lastDraw = 0;
+    let run = false, raf = 0;
+    const clock = new THREE.Clock();
+
+    const step = () => {
+      if (!run) return;
+      const t = clock.getElapsedTime();
+
+      /* Scroll progress through standalone 3D runway [0..1] */
+      if (!R) {
+        const rect = runway.getBoundingClientRect();
+        const span = Math.max(1, runway.offsetHeight - innerHeight);
+        dp = clamp01(-rect.top / span);
+      } else {
+        dp = 0.5;
+      }
+
+      const enter = R ? 1 : smooth(0.0, 0.28, dp);
+      const hold = R ? 0.5 : clamp01((dp - 0.28) / 0.50);
+      const exit = R ? 0 : smooth(0.78, 1.0, dp);
+
+      /* Full-screen aperture entrance + subtle handoff */
+      if (!R) {
+        const insV = (1 - enter) * 6.5;
+        const insH = (1 - enter) * 5.0;
+        const rad = (1 - enter) * 28;
+        stage.style.clipPath = insV > 0.05 ? `inset(${insV.toFixed(2)}% ${insH.toFixed(2)}% ${insV.toFixed(2)}% ${insH.toFixed(2)}% round ${rad.toFixed(1)}px)` : 'none';
+        canvas.style.transform = `scale(${(lerp(1.06, 1.0, enter) - exit * 0.05).toFixed(4)})`;
+        exitVeil.style.opacity = (exit * 0.62).toFixed(3);
+      }
+
+      /* HUD choreography */
+      deskHead.style.opacity = (Math.min(1, enter * 1.4) * (1 - exit * 0.9)).toFixed(3);
+      deskHead.style.transform = `translate3d(0, ${((1 - enter) * 26 - exit * 20).toFixed(1)}px, 0)`;
+      deskProg.style.transform = `scaleX(${dp.toFixed(3)})`;
+      deskPct.textContent = Math.round(dp * 100) + '%';
+      deskPhase.textContent = dp < 0.28 ? 'Entrance' : dp < 0.78 ? 'Full-Screen Studio' : 'Next Chapter ↓';
+
+      /* Release manual override cleanly only after timeout & no drag */
+      if (manualMode && !dragging && performance.now() > manualUntil && activePreset === 'OVERVIEW') {
+        manualMode = false;
+      }
+
+      /* Scroll-driven cinematic camera swoop -> gentle studio orbit -> graceful pull-up */
+      if (!manualMode && !dragging) {
+        if (R) {
+          [tRotY, tRotX, tDist, tLookX, tLookY] = presets.OVERVIEW;
+        } else {
+          const arcRotY = lerp(-0.36, 0.30, hold);
+          const arcRotX = lerp(0.14, 0.19, hold);
+          const arcDist = lerp(11.6, 9.8, Math.sin(hold * Math.PI));
+          tRotY = lerp(-0.82, arcRotY, enter) + exit * 0.18 + hoverX * 0.14;
+          tRotX = lerp(0.44, arcRotX, enter) + exit * 0.20 - hoverY * 0.06;
+          tDist = lerp(17.8, arcDist, enter) + exit * 4.2;
+          tLookX = lerp(-0.6, 0.0, enter);
+          tLookY = lerp(1.05, 0.42, enter) + exit * 0.55;
+        }
+      } else if (!dragging && Math.abs(velY) > 0.0003) {
+        tRotY = Math.max(-1.15, Math.min(1.15, tRotY + velY));
+        velY *= 0.92;
+      }
+
+      const ease = R ? 1 : 0.075;
+      rotY += (tRotY - rotY) * ease;
+      rotX += (tRotX - rotX) * ease;
+      dist += (tDist - dist) * ease;
+      lookX += (tLookX - lookX) * ease;
+      lookY += (tLookY - lookY) * ease;
+
+      camera.position.set(
+        lookX + Math.sin(rotY) * Math.cos(rotX) * dist,
+        lookY + Math.sin(rotX) * dist + 0.55,
+        Math.cos(rotY) * Math.cos(rotX) * dist
+      );
+      camera.lookAt(lookX, lookY, -0.1);
+
+      /* Laptop lid smoothly hinges open as room enters! */
+      const lidTarget = lerp(1.48, -0.26, enter) + (R ? 0 : Math.sin(t * 0.7) * 0.014);
+      lid.rotation.x += (lidTarget - lid.rotation.x) * (R ? 1 : 0.09);
+
+      /* Smooth Day <-> Night studio lighting interpolation */
+      nightAmt += (nightTarget - nightAmt) * (R ? 1 : 0.06);
+      scene.background.copy(DAY_BG).lerp(NIGHT_BG, nightAmt);
+      scene.fog.color.copy(scene.background);
+      wallMat.color.setHex(0xF0E7D4).lerp(new THREE.Color(0x161B26), nightAmt);
+      floorMat.color.setHex(0xE3D6BF).lerp(new THREE.Color(0x12151E), nightAmt);
+
+      const power = 0.25 + enter * 0.75;
+      hemi.intensity = lerp(1.08, 0.34, nightAmt);
+      keyLight.intensity = lerp(2.15, 0.42, nightAmt);
+      keyLight.color.setHex(0xFFF7E6).lerp(new THREE.Color(0x8FA8FF), nightAmt);
+      rimLight.intensity = lerp(0.58, 0.92, nightAmt);
+      lampLight.intensity = lerp(1.1, 10.5, nightAmt) * power;
+      lapGlow.intensity = lerp(0.4, 2.2, nightAmt) * power;
+      monGlow.intensity = lerp(0.35, 2.4, nightAmt) * power;
+      coneGlowMat.opacity = lerp(0.012, 0.11, nightAmt) * power;
+      lapScreenMat.color.setScalar(lerp(0.55, 1.0, enter));
+      monScreenMat.color.setScalar(lerp(0.45, 1.0, enter));
+      bulbMat.color.setHSL(0.11, 1.0, lerp(0.75, 0.88, nightAmt));
+      moteMat.opacity = lerp(0.32, 0.62, nightAmt);
+
+      /* Ambient life: mug steam + drifting dust motes */
+      if (!R) {
+        steam.forEach((s, i) => {
+          const p = (t * 0.28 + i / steam.length) % 1;
+          s.position.y = WOOD_Y + 0.48 + p * 0.95;
+          s.position.x = -3.08 + Math.sin(t * 1.4 + i) * 0.08 * p;
+          s.scale.setScalar(0.55 + p * 1.55);
+          s.material.opacity = 0.24 * (1 - p);
+        });
+        motes.rotation.y = t * 0.015;
+        motes.position.y = Math.sin(t * 0.25) * 0.14;
+      }
+
+      /* Live screen animation (~2fps only while visible) */
+      if (t - lastDraw > 0.55) {
+        lastDraw = t;
+        drawLaptopScreen(t);
+        drawMonitorScreen(t);
+      }
+
+      renderer.render(scene, camera);
+      raf = requestAnimationFrame(step);
+    };
+
+    const obs = new IntersectionObserver(es => es.forEach(e => {
+      const on = e.isIntersecting && !document.hidden;
+      if (on && !run) { run = true; clock.getDelta(); step(); }
+      else if (!on) { run = false; cancelAnimationFrame(raf); }
+    }), { rootMargin: '180px 0px 180px 0px' });
+    obs.observe(runway);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { run = false; cancelAnimationFrame(raf); }
+      else {
+        const r = runway.getBoundingClientRect();
+        if (r.bottom > -180 && r.top < innerHeight + 180 && !run) { run = true; clock.getDelta(); step(); }
+      }
+    });
+    // Render one crisp initial frame immediately so zero blank flash occurs
+    renderer.render(scene, camera);
+  } catch (err) {
+    console.warn('3D desk studio init error:', err);
+  }
+}
 </script>
 
 <!-- SURAFEL v9: text overlap fixes desktop + mobile -->
@@ -1434,8 +2342,6 @@ header nav{display:flex;gap:clamp(12px,2vw,34px);flex-wrap:nowrap;white-space:no
 #fxDots{right:20px;top:40%}
 #fxLabel{margin:12px 0 0 16px}
 #fxToast{top:76px;max-width:min(680px,92vw);white-space:normal;text-align:center;line-height:1.5}
-#fxDeskHead{max-width:44%;background:rgba(23,21,18,.42);padding:14px 16px;border-radius:16px;text-shadow:0 3px 16px rgba(0,0,0,.6)}
-#fxDeskBar{max-width:50%}
 #fxTerm{bottom:86px}
 #fxPal,#fxHelp{padding-top:8vh}
 .card,article,.price,.jCard,.fact,.row{min-width:0}
@@ -1452,7 +2358,7 @@ footer a{overflow-wrap:anywhere}
 @media(max-height:780px){#fxDock{transform:scale(.84);transform-origin:bottom right}#fxDots{gap:10px;top:36%}}
 @media(max-width:1400px){header nav{gap:16px;font-size:11px}#fx3DBar{right:64px}}
 @media(max-width:1180px){header nav{display:none!important}.fxSticker{display:none}#fxCubeWrap{display:none}}
-@media(max-width:900px){#fxDots{display:none}#fxEcho{display:none}.row{padding-right:22px}#fxDeskHead{max-width:58%}#fxDeskBar{max-width:38%}}
+@media(max-width:900px){#fxDots{display:none}#fxEcho{display:none}.row{padding-right:22px}}
 @media(max-width:760px){
 header{padding-inline:12px}.logo{font-size:15px!important;letter-spacing:.18em}
 .hero{padding-top:92px;padding-inline:16px}.hero h1{font-size:clamp(52px,15.5vw,92px)!important;line-height:.94}
@@ -1463,35 +2369,24 @@ main section{padding-inline:16px}
 #fxDock{right:8px;bottom:80px;transform:scale(.86);transform-origin:bottom right}
 #fxSpot,#fxLabel,.fxSticker,#fxCubeWrap{display:none!important}
 #fxToast{top:64px;font-size:10.5px;padding:10px 14px}
-#fxDeskStage{height:500px;min-height:380px;width:calc(100vw - 24px)}
-#fxDeskHead{left:12px;top:12px;max-width:66%;padding:10px 12px}#fxDeskHead b{font-size:24px}#fxDeskHead span{font-size:9px;letter-spacing:.18em}
-#fxDeskBar{top:auto;bottom:42px;right:10px;max-width:86%}
-#fxDeskHint{bottom:12px;font-size:8.5px;letter-spacing:.18em}
 #fxTerm{bottom:74px;width:calc(100vw - 20px);font-size:12px}
 #fxIntroName{font-size:14.5vw}#fxIntroSub{letter-spacing:.2em;text-align:center;padding-inline:16px}#fxIntroHint{width:92vw;text-align:center;line-height:1.8}
 .row{padding-right:14px}.row .rMeta,.row small{display:none}
 .giant{font-size:13.5vw!important}
 }
-@media(max-width:430px){#fxHud{max-width:50vw;font-size:7.5px}#fxDock{transform:scale(.76);bottom:72px}#fxDeskHint{display:none}#fxDeskBar{bottom:12px}.logo{font-size:13px!important}}
+@media(max-width:430px){#fxHud{max-width:50vw;font-size:7.5px}#fxDock{transform:scale(.76);bottom:72px}.logo{font-size:13px!important}}
 </style>
 <script>(()=>{const pos=[['2%','21%'],['87%','17%'],['89%','58%'],['2%','60%']];document.querySelectorAll('.fxSticker').forEach((s,i)=>{if(pos[i]){s.style.left=pos[i][0];s.style.top=pos[i][1]}});const st=document.querySelector('.status');if(st&&innerWidth<900)st.style.display='none'})();</script>
 
-<!-- v9.1 seamless desk blend + remaining overlaps -->
+<!-- v9.1 remaining overlaps (desk mask-image removed for crisp full-screen 3D studio) -->
 <style>
-#fxDeskStage{background:transparent!important;border:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 7%,#000 93%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 88%,transparent 100%);mask-composite:intersect}
-#fxDeskCanvas{opacity:.96}
-#fxDeskHead{background:transparent!important;text-shadow:0 3px 18px rgba(0,0,0,.55),0 1px 0 rgba(0,0,0,.35)}
-#fxDeskHint{text-shadow:0 2px 12px rgba(0,0,0,.7)}
 #fxTerm{visibility:hidden;opacity:0;pointer-events:none;transition:transform .5s cubic-bezier(.16,.84,.24,1),opacity .3s,visibility .3s}
 #fxTerm.open{visibility:visible;opacity:1;pointer-events:auto}
 #fxCubeWrap{left:3.6%}
 .hero h1{position:relative;z-index:4}
 .hero .chip{z-index:1!important}
-@media(max-width:760px){#fxDeskStage{width:100vw;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 90%,transparent 100%)}}
 </style>
 <script>(()=>{const pos=[['2%','19%'],['85%','15%'],['84%','34%'],['2%','36%']];document.querySelectorAll('.fxSticker').forEach((s,i)=>{if(pos[i]){s.style.left=pos[i][0];s.style.top=pos[i][1]}})})();</script>
-
-<style>#fxDeskStage{-webkit-mask-image:none!important;mask-image:none!important}#fxDeskCanvas{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 86%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(180deg,transparent 0,#000 10%,#000 86%,transparent 100%);mask-composite:intersect}@media(max-width:760px){#fxDeskCanvas{-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 90%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 8%,#000 90%,transparent 100%)}}</style>
 
 <!-- gradient cursor trail: smooth, blends in, fades itself -->
 <style>#fxGradTrail{position:fixed;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);pointer-events:none;z-index:78;filter:blur(6px) saturate(1.3)}</style>
@@ -1538,93 +2433,448 @@ main section{padding-inline:16px}
 </style>
 <script>(()=>{const hero=document.querySelector('.hero');if(!hero||hero.querySelector('.galleryWall'))return;const pill=document.createElement('div');pill.className='galleryPill';pill.textContent='Surafel \u2726 The Gallery Edition';const h1=hero.querySelector('h1');if(h1)hero.insertBefore(pill,h1);const wall=document.createElement('div');wall.className='galleryWall';wall.setAttribute('aria-hidden','true');[['gp1','#0078BF','M','MPTC Smart Campus','Plate 01'],['gp2','#FF48B0','R','React & Next.js','Plate 05'],['gp3','#5E3A8C','V','VEXAMIA','Plate 02'],['gp4','#00A95C','AI','AI Automation','Plate 14']].forEach(p=>{const f=document.createElement('figure');f.className='gPoster '+p[0];f.innerHTML='<div class="gArt" style="background:linear-gradient(145deg,'+p[1]+',#211c14)">'+p[2]+'</div><figcaption>'+p[3]+'<small>'+p[4]+' \u00b7 Surafel</small></figcaption>';wall.appendChild(f)});hero.appendChild(wall)})();</script>
 
-<!-- SURAFEL MUSEUM WALL v2: book removed from hero, projects glide on curved wall -->
+<!-- SURAFEL EXHIBITION STAGE PRO: full-screen 3D curved project gallery + portal transition into 3D studio + clean pinPhoto contrast -->
 <style>
-.hero{position:relative;z-index:79;background:linear-gradient(180deg,#fbf7ec 0%,#f5eedd 58%,#e9dbc0 100%)!important;min-height:100vh;padding:92px 0 54px;overflow:hidden}
-.hero:before{height:26%;opacity:.9}
-.hero .bookWrap,.hero .heroMeta,.hero .galleryWall,.hero .galleryPill{display:none!important}
-.heroTop{max-width:1240px;padding:0 6vw}
-.hero h1{font-size:clamp(42px,6vw,84px)!important;margin-top:2px}
-.museumPill{width:max-content;max-width:92vw;margin:14px auto 6px;background:#211c14;color:#fff8ea;border-radius:999px;padding:10px 24px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:.24em;text-transform:uppercase;box-shadow:0 14px 34px rgba(60,42,14,.28);position:relative;z-index:6;text-align:center}
-.museumStage{position:relative;z-index:5;height:min(540px,62vh);min-height:430px;margin-top:10px;perspective:1400px;overflow:hidden;cursor:grab;touch-action:pan-y}
-.museumStage:active{cursor:grabbing}
-.museumStage:before{content:"";position:absolute;left:50%;bottom:26px;width:min(1180px,94vw);height:150px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(255,255,255,.95),rgba(233,219,192,.55) 55%,rgba(233,219,192,0) 75%);border-radius:50%;pointer-events:none}
-.mCard{position:absolute;left:50%;top:44%;width:340px;height:400px;margin:-200px 0 0 -170px;background:#fffdf7;padding:16px 16px 14px;border:1px solid rgba(80,62,34,.25);box-shadow:0 38px 70px rgba(76,55,20,.30);will-change:transform,opacity;text-align:left;cursor:pointer;-webkit-box-reflect:below 18px linear-gradient(transparent 72%,rgba(255,255,255,.28))}
-.mCard .mArt{height:258px;display:flex;flex-direction:column;justify-content:space-between;padding:22px;color:#fff;overflow:hidden;position:relative}
-.mCard .mArt b{font-size:92px;line-height:.85;font-weight:900;letter-spacing:-.06em;text-shadow:0 6px 24px rgba(0,0,0,.28)}
-.mCard .mArt span{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase}
-.mCard h3{font-size:30px;line-height:.95;text-transform:uppercase;letter-spacing:-.03em;margin:16px 2px 6px;color:#211c14}
-.mCard p{font-family:Fraunces,serif;font-style:italic;font-size:17px;color:#5b4c33;margin:0 2px}
-.mCaption{position:relative;z-index:6;text-align:center;font-family:Fraunces,serif;font-size:clamp(24px,3vw,38px);color:#211c14;margin-top:2px}
-.mCaption small{display:block;font-family:'Space Mono',monospace;font-style:normal;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#8a7757;margin-top:6px}
-.mList{position:relative;z-index:6;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:1240px;margin:22px auto 0;padding:0 4vw}
-.mList button{border:1.5px solid rgba(70,54,28,.45);background:rgba(255,253,247,.85);color:#3a3020;border-radius:999px;padding:8px 14px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .25s}
-.mList button:hover{transform:translateY(-2px)}
-.mList button.on{background:#211c14;color:#fff8ea;border-color:#211c14}
-.mHint{text-align:center;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#8a7757;margin-top:16px;position:relative;z-index:6}
-@media(max-width:760px){.hero{padding-top:80px}.museumStage{height:500px;min-height:460px}.mCard{width:272px;height:352px;margin:-176px 0 0 -136px}.mCard .mArt{height:212px}.mCard .mArt b{font-size:68px}.mCard h3{font-size:24px}.museumPill{font-size:10px}}
-@media(prefers-reduced-motion:reduce){.mCard{-webkit-box-reflect:none}}
+.heroRunway{position:relative;z-index:79;height:225vh;background:#171512;overflow:clip}
+.hero{position:sticky!important;top:0;height:100svh;min-height:600px!important;max-height:100svh;padding:clamp(78px,10.5vh,104px) clamp(58px,6vw,112px) clamp(14px,2vh,22px) clamp(24px,4.5vw,68px)!important;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse 92% 72% at 50% 18%,#FFFDF8 0%,#F5EEE0 54%,#E7D9C0 100%)!important;color:#171512;overflow:hidden;transform-origin:center 38%;will-change:transform,border-radius,opacity}
+.hero:before{content:"";position:absolute;left:-8%;right:-8%;bottom:0;height:30%;background:linear-gradient(180deg,rgba(255,253,248,0) 0%,rgba(235,223,200,.55) 40%,rgba(218,200,168,.88) 100%);border-radius:0;transform:none;border-top:0;pointer-events:none;z-index:0}
+.hero:after{content:"";position:absolute;left:50%;top:50%;width:min(860px,78vw);height:min(540px,62vh);transform:translate(-50%,-46%);background:radial-gradient(circle,var(--gal-ink,#0078BF) 0%,transparent 68%);opacity:.16;filter:blur(48px);pointer-events:none;z-index:0;transition:background .8s ease}
+.hero .bookWrap,.hero .heroMeta,.hero .galleryWall,.hero .galleryPill,.hero .museumPill,.hero .museumStage,.hero .mCaption,.hero .mList,.hero .mHint{display:none!important}
+.heroTop{position:relative;z-index:5;width:100%;max-width:1320px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;color:#4B4030;flex-wrap:wrap}
+.heroTop .mono{font-size:10.5px;letter-spacing:.2em}
+.galHead{position:relative;z-index:5;text-align:center;margin:2px auto 0;max-width:960px}
+.hero h1{position:relative;z-index:5;text-align:center;font-size:clamp(38px,5.2vw,76px)!important;line-height:.94!important;letter-spacing:-.045em!important;margin:0 auto!important;max-width:none!important;color:#171512!important;text-shadow:none!important;transform:none!important}
+.hero h1 em{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:var(--gal-ink,#0078BF)!important;color:var(--gal-ink,#0078BF)!important;font-family:"Fraunces",serif!important;font-weight:400!important;font-style:italic!important;text-transform:none!important;letter-spacing:-.02em!important;margin:0 .08em!important;transition:color .6s ease}
+.hero h1 .outline{color:transparent!important;-webkit-text-stroke:2px #171512!important;margin-left:.06em}
+.galStage{position:relative;z-index:5;flex:1 1 auto;min-height:330px;width:100%;margin:6px auto 0;perspective:1650px;perspective-origin:50% 48%;overflow:visible;cursor:grab;touch-action:pan-y;user-select:none}
+.galStage:active{cursor:grabbing}
+.galFloorGlow{position:absolute;left:50%;bottom:8px;width:min(680px,68vw);height:54px;transform:translateX(-50%);background:radial-gradient(50% 50% at 50% 50%,rgba(23,21,18,.28),rgba(23,21,18,.08) 48%,transparent 76%);filter:blur(8px);pointer-events:none;z-index:1}
+.galCard{position:absolute;left:50%;top:50%;width:clamp(278px,26.5vw,372px);height:clamp(336px,48vh,438px);transform-style:preserve-3d;background:#FFFDF7;border:2px solid #171512;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;box-shadow:0 26px 54px -18px rgba(23,21,18,.30),0 4px 14px rgba(23,21,18,.12);cursor:pointer;will-change:transform,opacity,filter;transition:box-shadow .4s ease,border-color .4s ease;overflow:hidden}
+.galCard.is-active{border-width:2.5px;box-shadow:10px 10px 0 var(--c,#0078BF),0 38px 72px -18px rgba(23,21,18,.38)}
+.galCard:focus-visible{outline:4px solid #FF48B0;outline-offset:4px}
+.galSheen{position:absolute;inset:0;pointer-events:none;z-index:4;border-radius:16px;background:radial-gradient(280px circle at var(--gx,50%) var(--gy,25%),rgba(255,255,255,.32),transparent 65%);opacity:0;transition:opacity .3s ease}
+.galCard.is-active:hover .galSheen{opacity:1}
+.galCardTop{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:0 2px;font-family:"Space Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#3E3529}
+.galBadge{display:inline-flex;align-items:center;gap:6px;font-weight:700}
+.galSwatch{width:9px;height:9px;border-radius:50%;background:var(--c,#0078BF);border:1.5px solid #171512;flex:none}
+.galHex{opacity:.7;font-size:9px}
+.galArt{position:relative;flex:1 1 56%;min-height:140px;border-radius:11px;overflow:hidden;border:1.5px solid #171512;background:var(--c,#0078BF);isolation:isolate}
+.galArt img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;filter:grayscale(.65) contrast(1.12);mix-blend-mode:multiply;opacity:.92;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .5s ease,mix-blend-mode .4s ease,opacity .4s ease}
+.galCard.is-active .galArt img{filter:grayscale(0) contrast(1.06) saturate(1.1);mix-blend-mode:normal;opacity:1}
+.galCard.is-active:hover .galArt img{transform:scale(1.05)}
+.galArt.is-sketch{background:#F7F3E9}
+.galArt.is-sketch img{filter:contrast(1.06)!important;mix-blend-mode:multiply!important;object-fit:contain!important;padding:6px;background:#F7F3E9}
+.galArt.is-portrait img{object-position:center 18%}
+.galArt:after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background-image:radial-gradient(rgba(23,21,18,.18) 1px,transparent 1.3px);background-size:8px 8px;opacity:.35;transition:opacity .4s}
+.galCard.is-active .galArt:after{opacity:.1}
+.galGlyph{position:absolute;z-index:0;right:12px;bottom:4px;font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(54px,6.5vw,92px);line-height:.82;letter-spacing:-.06em;color:rgba(255,255,255,.32);pointer-events:none}
+.galCross{position:absolute;z-index:3;font-family:"Space Mono",monospace;font-size:11px;color:rgba(255,255,255,.78);text-shadow:0 1px 4px rgba(0,0,0,.45);pointer-events:none;line-height:1}
+.galCross.tl{top:7px;left:8px}.galCross.br{bottom:7px;right:8px}
+.galBody{display:flex;flex-direction:column;gap:6px;padding:2px 2px 0;color:#171512;flex:0 0 auto}
+.galBody h3{font-family:"Archivo",sans-serif;font-weight:900;font-size:clamp(19px,1.75vw,25px);line-height:.98;letter-spacing:-.035em;text-transform:uppercase;margin:0;color:#171512;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.galBody p{font-family:"Fraunces",serif;font-size:clamp(12.5px,1vw,14px);line-height:1.36;color:#473D30;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.galTags{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.galTags span{font-family:"Space Mono",monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid rgba(23,21,18,.28);background:#F5EFE2;color:#2E261C;white-space:nowrap}
+.galFoot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-top:8px;margin-top:auto;border-top:1.5px solid rgba(23,21,18,.14)}
+.galKind{font-family:"Space Mono",monospace;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#625645;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.galOpen{background:#171512;color:#FFFDF7;border:0;border-radius:999px;padding:7px 13px;font-family:"Space Mono",monospace;font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,transform .2s}
+.galCard.is-active .galOpen:hover{background:var(--c,#0078BF);color:#FFFDF7;transform:translateY(-1px)}
+.galCard:not(.is-active) .galOpen{background:transparent;color:#4E4335;border:1px solid rgba(23,21,18,.28);padding:5px 10px}
+/* Unified compact bottom command deck */
+.galDeckWrap{position:relative;z-index:8;display:flex;flex-direction:column;align-items:center;gap:7px;margin-top:4px}
+.galDeck{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:999px;background:rgba(255,253,247,.90);border:2px solid #171512;box-shadow:6px 6px 0 rgba(23,21,18,.88),0 18px 40px rgba(23,21,18,.16);backdrop-filter:blur(12px);max-width:min(860px,100%)}
+.galIconBtn{width:34px;height:34px;border-radius:50%;border:1.5px solid #171512;background:#F4EFE3;color:#171512;display:grid;place-items:center;cursor:pointer;font-size:13px;font-weight:700;padding:0;flex:none;transition:background .2s,color .2s,transform .2s}
+.galIconBtn:hover{background:#171512;color:#FFE800;transform:scale(1.06)}
+.galTicks{display:flex;align-items:center;gap:4px;padding:0 4px}
+.galTick{position:relative;width:10px;height:8px;border-radius:99px;border:0;background:rgba(23,21,18,.22);padding:0;cursor:pointer;transition:width .35s cubic-bezier(.2,.8,.2,1),background .3s ease,transform .2s}
+.galTick:hover{background:rgba(23,21,18,.55);transform:scaleY(1.35)}
+.galTick.on{width:28px;background:var(--c,#0078BF)}
+.galTick::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(4px);background:#171512;color:#FFE800;font-family:"Space Mono",monospace;font-size:9px;letter-spacing:.1em;text-transform:uppercase;padding:5px 9px;border-radius:999px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.galTick:hover::after,.galTick:focus-visible::after{opacity:1;transform:translateX(-50%) translateY(0)}
+.galCount{font-family:"Space Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.14em;color:#171512;font-variant-numeric:tabular-nums;white-space:nowrap;padding:0 4px}
+.galPrimaryBtn{background:#171512;color:#FFE800;border:0;border-radius:999px;padding:9px 16px;font-family:"Space Mono",monospace;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,transform .2s}
+.galPrimaryBtn:hover{background:var(--gal-ink,#0078BF);color:#FFFDF7;transform:translateY(-1px)}
+.galHint{font-family:"Space Mono",monospace;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:#5B4F3E;text-align:center}
+/* Clean Chapter 03 .pinPhoto contrast & full-bleed polish */
+.pinPhoto{background:#111110!important}
+.pinPhoto .sticky{background:#111110!important;padding-right:46px}
+.pinPhoto .frame{right:0!important;left:0!important;background:#111110!important}
+.pinPhoto .frame:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(17,17,16,.78) 0%,rgba(17,17,16,.44) 55%,rgba(17,17,16,.22) 100%);pointer-events:none;z-index:1}
+.pinPhoto h2{color:#FFFDF4!important;text-shadow:0 8px 28px rgba(0,0,0,.62),4px 4px 0 #171512!important;word-spacing:.08em!important;line-height:.92!important}
+.pinPhoto .cap{bottom:86px!important;z-index:4!important;color:#171512!important}
+.pinPhoto .cap .mono{color:#171512!important}
+@media(max-width:1100px){
+  .hero{padding-right:clamp(54px,7vw,92px)!important}
+  .galTick{width:7px}
+  .galTick.on{width:20px}
+}
+@media(max-width:760px){
+  .heroRunway{height:175vh}
+  .hero{padding:78px 14px 74px!important;min-height:100svh!important}
+  .heroTop{justify-content:center;text-align:center;gap:6px}
+  .heroTop .mono:last-child{display:none}
+  .hero h1{font-size:clamp(34px,10.5vw,52px)!important}
+  .galStage{min-height:360px}
+  .galCard{width:min(286px,80vw);height:min(388px,54vh);padding:11px}
+  .galDeck{gap:6px;padding:6px 8px;flex-wrap:wrap;justify-content:center;border-radius:20px}
+  .galTicks{display:none}
+  .galPrimaryBtn{padding:8px 13px;font-size:9.5px}
+  .galHint{font-size:8.5px;letter-spacing:.14em}
+  .pinPhoto .sticky{padding-right:0}
+  .pinPhoto .cap{bottom:78px!important;left:16px!important;max-width:calc(100vw - 32px)}
+  #fxDock,#fxRing,#fxDot,#fxSpot,#fxLabel{display:none!important}
+  #topBtn{right:14px!important;bottom:14px!important;width:44px!important;height:44px!important;font-size:18px!important}
+}
+@media(min-width:861px){
+  section.manifesto{padding-right:clamp(126px,10.5vw,156px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .heroRunway{height:auto}
+  .hero{position:relative!important;transform:none!important;border-radius:0!important}
+  .galCard{transition:none!important}
+}
 </style>
-<script>(()=>{const hero=document.querySelector('.hero');if(!hero||hero.querySelector('.museumStage'))return;
-const P=[['MPTC Smart Campus','Project \u00b7 College \u00b7 Addis Ababa','#0078BF','M'],['VEXAMIA','Brand \u00b7 CEO','#5E3A8C','V'],['Game Operating System','Project \u00b7 Windows','#C24B3F','G'],['This Portfolio','Project \u00b7 GitHub Pages','#00A478','S'],['React & Next.js','Skill \u00b7 Frontend','#FF48B0','R'],['Node.js & APIs','Skill \u00b7 Backend','#00A95C','N'],['Python','Skill \u00b7 Automation','#1B7A6E','Py'],['Java','Skill \u00b7 Applications','#FF8B3D','J'],['C# & Windows','Skill \u00b7 Windows','#7A3B69','C#'],['PHP','Skill \u00b7 Web Backend','#4A5D8F','Php'],['MongoDB','Skill \u00b7 Database','#2E7D5B','Mo'],['PostgreSQL & SQL','Skill \u00b7 Relational','#33658A','Pg'],['TypeScript','Skill \u00b7 Every Layer','#FF7477','Ts'],['AI Automation','Service \u00b7 VEXAMIA','#B84A2B','AI'],['Website Services','Service \u00b7 VEXAMIA','#C2185B','W'],['Interface & Motion','Craft \u00b7 Interaction','#E65100','I'],['VEXAMIA Windows Agent','Project \u00b7 AI Agent','#0B7285','VA']];
-const pill=document.createElement('div');pill.className='museumPill';pill.textContent='Surafel \u2726 Projects on the wall';const h1=hero.querySelector('h1');if(h1)h1.after(pill);
-const stage=document.createElement('div');stage.className='museumStage';stage.setAttribute('aria-label','All 17 projects gliding on a curved museum wall - drag to explore, click a project to open it');
-const cards=P.map((p,i)=>{const c=document.createElement('article');c.className='mCard';c.innerHTML='<div class="mArt" style="background:linear-gradient(150deg,'+p[2]+',#211c14)"><span>Plate '+String(i+1).padStart(2,'0')+' / 17</span><b>'+p[3]+'</b><span>'+p[1]+'</span></div><h3>'+p[0]+'</h3><p>'+p[1]+' \u00b7 Surafel</p>';c.addEventListener('click',()=>{if(Math.abs(moved)>6)return;const rows=document.querySelectorAll('.row');if(rows[i])rows[i].click()});stage.appendChild(c);return c});
-const cap=document.createElement('div');cap.className='mCaption';const list=document.createElement('div');list.className='mList';const hint=document.createElement('div');hint.className='mHint';hint.textContent='Drag to glide \u00b7 Click a project to open it \u00b7 Scroll for the desk';
-let pos=0,target=null,down=false,startX=0,startPos=0,moved=0,hover=false;
-const btns=P.map((p,i)=>{const b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0')+' '+p[0];b.addEventListener('click',()=>{let d=i-pos;d=((d%17)+25.5)%17-8.5;target=pos+d});list.appendChild(b);return b});
-hero.append(stage,cap,list,hint);
-stage.addEventListener('pointerdown',e=>{down=true;moved=0;startX=e.clientX;startPos=pos;target=null;stage.setPointerCapture(e.pointerId)});
-stage.addEventListener('pointermove',e=>{if(!down)return;moved=e.clientX-startX;pos=startPos-moved/260});
-['pointerup','pointercancel'].forEach(ev=>stage.addEventListener(ev,()=>{down=false;setTimeout(()=>moved=0,50)}));
-stage.addEventListener('pointerenter',()=>hover=true);stage.addEventListener('pointerleave',()=>hover=false);
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;let lastActive=-1;
-function frame(){if(!down){if(target!==null){pos+=(target-pos)*.07;if(Math.abs(target-pos)<.002){pos=target;target=null}}else if(!hover&&!reduced)pos+=.0038}
-const spacing=Math.min(430,Math.max(300,innerWidth*.30));let active=((Math.round(pos)%17)+17)%17;
-cards.forEach((c,i)=>{let d=i-pos;d=((d%17)+25.5)%17-8.5;const ad=Math.abs(d);const x=d*spacing;const rot=Math.max(-58,Math.min(58,-d*17));const sc=Math.max(.62,1-ad*.085);const y=ad*ad*7;c.style.transform='translateX('+x+'px) translateY('+y+'px) translateZ('+(-ad*130)+'px) rotateY('+rot+'deg) scale('+sc+')';c.style.opacity=ad>3.6?0:1;c.style.pointerEvents=ad>3.6?'none':'auto';c.style.zIndex=100-Math.round(ad*10);c.style.filter='brightness('+(1-ad*.07)+')'});
-if(active!==lastActive){lastActive=active;cap.innerHTML=P[active][0]+'<small>'+P[active][1]+' \u00b7 '+(active+1)+' of 17</small>';btns.forEach((b,i)=>b.classList.toggle('on',i===active))}
-requestAnimationFrame(frame)}frame()})();</script>
+<script>
+(()=>{
+  const hero = document.querySelector('.hero');
+  if (!hero || hero.querySelector('.galStage')) return;
 
-<!-- SURAFEL MUSEUM WALL v3: desk moved below hero, clean cream wall -->
-<style>
-body::after{opacity:.05!important}#fxGradTrail{opacity:.35!important}
-.deskSection{position:relative;z-index:2;background:linear-gradient(180deg,#f3e9d4,#efe0c4 55%,#e7d3ac);padding:70px 0 30px;overflow:hidden}
-.deskSection #fxDeskStage{margin:0 auto;max-width:1240px}
-.hero{min-height:auto}
-</style>
-<script>(()=>{function moveDesk(){const hero=document.querySelector('.hero');const desk=document.querySelector('#fxDeskStage');if(!hero||!desk)return false;if(desk.closest('.deskSection'))return true;const sec=document.createElement('section');sec.className='deskSection';sec.setAttribute('aria-label','Surafel desk scene');hero.after(sec);sec.appendChild(desk);return true}if(!moveDesk()){const mo=new MutationObserver(()=>{if(moveDesk())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),8000)}})();</script>
+  /* Wrap .hero inside sticky .heroRunway for full-screen scroll-driven showcase + portal exit */
+  let runway = hero.closest('.heroRunway');
+  if (!runway) {
+    runway = document.createElement('div');
+    runway.className = 'heroRunway';
+    runway.id = 'heroRunway';
+    runway.setAttribute('data-ch', 'CH.01 — Cover');
+    hero.parentNode.insertBefore(runway, hero);
+    runway.appendChild(hero);
+  }
+  const existingDesk = document.querySelector('.deskRunway');
+  if (existingDesk && runway.nextElementSibling !== existingDesk) runway.after(existingDesk);
 
-<style>body:after,body::after{opacity:.04!important}#fxGradTrail{opacity:.14!important}</style>
+  /* Source of truth: live `entries` array + Entry 17 VEXAMIA Windows Agent */
+  const REPO_17 = 'https://github.com/Mrleosura/vexamia-windows-agent';
+  const baseEntries = (typeof entries !== 'undefined' && Array.isArray(entries)) ? entries.map((e, i) => ({
+    t: e.t, kind: e.kind, c: e.c, ink: e.ink, g: e.g, d: e.d,
+    tags: (e.tags || []).slice(0, 3),
+    img: i === 3 ? 'profile.jpg' : (i === 13 ? 'assets/vexamia-agent-02.jpg' : e.img),
+    sketch: i === 13, portrait: i === 3, role: e.role || e.status || '',
+    isExternal: false
+  })) : [];
+  const data = baseEntries.concat([{
+    t: 'VEXAMIA Windows Agent',
+    kind: 'Project',
+    c: 'Windows 10/11 · AI Agent',
+    ink: '#0B7285',
+    g: 'VA',
+    d: 'Autonomous Windows PC control center — 85 policy-gated tools, 16 modules, DPAPI vault, and instant SQLite rollback.',
+    tags: ['Python', '85 Tools', '16 Modules'],
+    img: 'assets/vexamia-agent-01.jpg',
+    sketch: true,
+    portrait: false,
+    role: 'CEO · Builder',
+    isExternal: true
+  }]);
+  const N = data.length;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const pad2 = n => String(n).padStart(2, '0');
 
-<!-- SURAFEL EXCELLENCE v4: scroll spins museum wall, desk restored, no black -->
-<style>
-.deskBand{background:linear-gradient(180deg,#efe0c4,#f6efe0)!important;color:#211c14!important}
-.deskBand h2{color:#211c14!important;text-shadow:none!important}
-.mHint{font-weight:700}
-</style>
-<script>(()=>{
-/* desk: no black band, keep original scene working */
-document.querySelectorAll('h2').forEach(h=>{if(/ONE DESK/i.test(h.textContent)){const s=h.closest('section');if(s)s.classList.add('deskBand')}});
-const desk=document.querySelector('#fxDeskStage');
-if(desk){setTimeout(()=>dispatchEvent(new Event('resize')),300);const sec=desk.closest('.deskSection');if(sec)sec.addEventListener('pointermove',e=>{if(e.target!==desk&&!desk.contains(e.target))desk.dispatchEvent(new PointerEvent('pointermove',{clientX:e.clientX,clientY:e.clientY,bubbles:true}))})}
-/* hero: page scroll spins the curved wall with momentum */
-const stage=document.querySelector('.museumStage');if(!stage)return;
-const hint=document.querySelector('.mHint');if(hint)hint.textContent='Scroll to spin the wall \u00b7 Drag to glide \u00b7 Click a project to open it';
-let pending=0,applying=false,lastY=scrollY;
-function apply(){if(Math.abs(pending)<1){applying=false;return}applying=true;const step=Math.max(-90,Math.min(90,pending*.16));pending-=step;
-try{stage.dispatchEvent(new PointerEvent('pointerdown',{clientX:1200,clientY:400,pointerId:99,bubbles:true}));stage.dispatchEvent(new PointerEvent('pointermove',{clientX:1200-step*1,clientY:400,pointerId:99,bubbles:true}));stage.dispatchEvent(new PointerEvent('pointerup',{clientX:1200-step*1,clientY:400,pointerId:99,bubbles:true}))}catch(e){}
-requestAnimationFrame(apply)}
-addEventListener('scroll',()=>{const dy=scrollY-lastY;lastY=scrollY;const r=stage.getBoundingClientRect();if(r.bottom>-200&&r.top<innerHeight+400){pending+=dy;if(!applying)apply()}},{passive:true});
-addEventListener('wheel',e=>{const r=stage.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){pending+=e.deltaY*.55;if(!applying)apply()}},{passive:true});
-})();</script>
+  /* Refine hero top eyebrow text */
+  const heroTop = hero.querySelector('.heroTop');
+  if (heroTop) {
+    heroTop.innerHTML = '<p class="mono">Full Stack Developer · CEO of VEXAMIA · Addis Ababa</p><p class="mono">Impression Nº <span id="galImp">01</span><span id="imp" hidden>01</span> / ' + pad2(N) + ' · Scroll to revolve ↓</p>';
+  }
 
-<style>.deskBand,.deskBand>div,.deskBand>div>div{background:linear-gradient(180deg,#efe0c4,#f6efe0)!important}.deskBand h2,.deskBand p,.deskBand span{color:#211c14!important}</style>
+  /* Build 3D curved exhibition stage */
+  const stage = document.createElement('div');
+  stage.className = 'galStage';
+  stage.setAttribute('role', 'region');
+  stage.setAttribute('aria-roledescription', 'carousel');
+  stage.setAttribute('aria-label', 'Featured projects and skills gallery — 17 entries');
+  stage.innerHTML = '<div class="galFloorGlow" aria-hidden="true"></div>';
 
-<script>(()=>{function clean(){document.querySelectorAll('.deskBand,.deskBand *').forEach(el=>{const bg=getComputedStyle(el).backgroundColor;const m=bg.match(/\d+/g);if(m&&+m[0]<45&&+m[1]<45&&+m[2]<45)el.style.setProperty('background','linear-gradient(180deg,#efe0c4,#f6efe0)','important')})}clean();setTimeout(clean,600);setTimeout(clean,2000)})();</script>
+  const openEntry = (idx) => {
+    const item = data[idx];
+    if (item.isExternal) { window.open(REPO_17, '_blank', 'noopener'); return; }
+    const rows = document.querySelectorAll('.row');
+    if (rows[idx]) rows[idx].click();
+    else if (typeof openCase === 'function') openCase(idx);
+  };
 
-<style>.deskBand div{background:linear-gradient(180deg,#efe0c4,#f6efe0)!important}.deskBand::before,.deskBand::after{background:#f3e9d4!important}</style>
+  let dragMoved = 0;
+  const cards = data.map((p, i) => {
+    const card = document.createElement('article');
+    card.className = 'galCard';
+    card.style.setProperty('--c', p.ink);
+    card.setAttribute('tabindex', i === 0 ? '0' : '-1');
+    card.setAttribute('aria-label', 'Plate ' + pad2(i + 1) + ' of ' + pad2(N) + ': ' + p.t);
+    const artCls = 'galArt' + (p.sketch ? ' is-sketch' : '') + (p.portrait ? ' is-portrait' : '');
+    card.innerHTML = [
+      '<div class="galSheen" aria-hidden="true"></div>',
+      '<div class="galCardTop">',
+      '  <span class="galBadge"><i class="galSwatch"></i>Plate ' + pad2(i + 1) + ' · ' + p.kind + '</span>',
+      '  <span class="galHex">' + p.ink + '</span>',
+      '</div>',
+      '<div class="' + artCls + '">',
+      '  <span class="galGlyph" aria-hidden="true">' + p.g + '</span>',
+      '  <img src="' + p.img + '" alt="" loading="eager" decoding="async" onerror="this.style.opacity=0">',
+      '  <span class="galCross tl" aria-hidden="true">+</span>',
+      '  <span class="galCross br" aria-hidden="true">+</span>',
+      '</div>',
+      '<div class="galBody">',
+      '  <h3>' + p.t + '</h3>',
+      '  <p>' + p.d + '</p>',
+      '  <div class="galTags">' + p.tags.map(tg => '<span>' + tg + '</span>').join('') + '</div>',
+      '</div>',
+      '<div class="galFoot">',
+      '  <span class="galKind">' + (p.role || p.c) + '</span>',
+      '  <button type="button" class="galOpen">' + (p.isExternal ? 'GitHub ↗' : 'Open case →') + '</button>',
+      '</div>'
+    ].join('');
 
-<script>(()=>{function fix(){document.querySelectorAll('h2').forEach(h=>{if(!/ONE DESK/i.test(h.textContent))return;let el=h;for(let i=0;i<0&&el;i++){el.style.setProperty('background','linear-gradient(180deg,#efe0c4,#f6efe0)','important');el.querySelectorAll(':scope > div').forEach(d=>d.style.setProperty('background','linear-gradient(180deg,#efe0c4,#f6efe0)','important'));el=el.parentElement}h.style.setProperty('color','#211c14','important')})}fix();setTimeout(fix,700);setTimeout(fix,2500)})();</script>
+    card.addEventListener('pointermove', (ev) => {
+      if (!card.classList.contains('is-active')) return;
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--gx', ((ev.clientX - r.left) / Math.max(1, r.width) * 100).toFixed(1) + '%');
+      card.style.setProperty('--gy', ((ev.clientY - r.top) / Math.max(1, r.height) * 100).toFixed(1) + '%');
+    });
+    card.addEventListener('click', (ev) => {
+      if (Math.abs(dragMoved) > 7) return;
+      if (ev.target.closest('.galOpen')) { ev.stopPropagation(); openEntry(i); return; }
+      if (i === activeIdx) openEntry(i);
+      else goTo(i);
+    });
+    card.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); openEntry(i); }
+    });
+    stage.appendChild(card);
+    return card;
+  });
+
+  /* Build unified compact command deck */
+  const deckWrap = document.createElement('div');
+  deckWrap.className = 'galDeckWrap';
+  deckWrap.innerHTML = [
+    '<div class="galDeck">',
+    '  <button type="button" class="galIconBtn" id="galPrev" aria-label="Previous project">←</button>',
+    '  <button type="button" class="galIconBtn" id="galPause" aria-label="Pause auto-rotation">❚❚</button>',
+    '  <div class="galTicks" role="tablist" aria-label="Select one of 17 entries"></div>',
+    '  <span class="galCount" id="galCount">01 / ' + pad2(N) + '</span>',
+    '  <button type="button" class="galIconBtn" id="galNext" aria-label="Next project">→</button>',
+    '  <button type="button" class="galPrimaryBtn" id="galCta">Open case →</button>',
+    '</div>',
+    '<div class="galHint">Drag to spin · Arrow keys · Scroll down for the full-screen 3D studio ↓</div>'
+  ].join('');
+  hero.append(stage, deckWrap);
+
+  const ticksWrap = deckWrap.querySelector('.galTicks');
+  const ticks = data.map((p, i) => {
+    const t = document.createElement('button');
+    t.type = 'button';
+    t.className = 'galTick' + (i === 0 ? ' on' : '');
+    t.style.setProperty('--c', p.ink);
+    t.setAttribute('role', 'tab');
+    t.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+    t.setAttribute('aria-label', 'Entry ' + pad2(i + 1) + ' — ' + p.t);
+    t.setAttribute('data-tip', pad2(i + 1) + ' · ' + p.t);
+    t.onclick = () => goTo(i);
+    ticksWrap.appendChild(t);
+    return t;
+  });
+
+  const galImp = hero.querySelector('#galImp');
+  const galCount = deckWrap.querySelector('#galCount');
+  const galCta = deckWrap.querySelector('#galCta');
+  const pauseBtn = deckWrap.querySelector('#galPause');
+  let paused = reduced;
+  if (paused) { pauseBtn.textContent = '▶'; pauseBtn.setAttribute('aria-label', 'Play auto-rotation'); }
+  pauseBtn.onclick = () => {
+    paused = !paused;
+    pauseBtn.textContent = paused ? '▶' : '❚❚';
+    pauseBtn.setAttribute('aria-label', paused ? 'Play auto-rotation' : 'Pause auto-rotation');
+  };
+  deckWrap.querySelector('#galPrev').onclick = () => stepBy(-1);
+  deckWrap.querySelector('#galNext').onclick = () => stepBy(1);
+  galCta.onclick = () => openEntry(activeIdx);
+
+  /* Smooth state: separate scrollBase + userOffset so scroll & drag never fight */
+  let userOffset = 0;
+  let userTarget = 0;
+  let autoDrift = 0;
+  let scrollBase = 0;
+  let displayPos = 0;
+  let activeIdx = -1;
+  let down = false, startX = 0, startTarget = 0, lastX = 0, lastT = 0, dragVel = 0, hovering = false;
+
+  const wrapDelta = (d) => ((d % N) + N * 1.5) % N - N * 0.5;
+  function goTo(i) {
+    const d = wrapDelta(i - (scrollBase + userTarget + autoDrift));
+    userTarget += d;
+  }
+  function stepBy(delta) {
+    const cur = Math.round(scrollBase + userTarget + autoDrift);
+    const d = wrapDelta((cur + delta) - (scrollBase + userTarget + autoDrift));
+    userTarget += d;
+  }
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    down = true; dragMoved = 0; dragVel = 0;
+    startX = lastX = e.clientX; lastT = performance.now();
+    startTarget = userTarget;
+    stage.setPointerCapture(e.pointerId);
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!down) return;
+    const now = performance.now();
+    const dx = e.clientX - startX;
+    dragMoved = dx;
+    const stepPx = Math.max(210, Math.min(340, innerWidth * 0.24));
+    userTarget = startTarget - dx / stepPx;
+    const dt = Math.max(8, now - lastT);
+    dragVel = -(e.clientX - lastX) / stepPx * (16.7 / dt);
+    lastX = e.clientX; lastT = now;
+  });
+  const endDrag = () => {
+    if (!down) return;
+    down = false;
+    const coast = userTarget + Math.max(-2.5, Math.min(2.5, dragVel * 7.5));
+    const snapped = Math.round(scrollBase + coast + autoDrift);
+    userTarget = snapped - scrollBase - autoDrift;
+    setTimeout(() => { dragMoved = 0; }, 60);
+  };
+  ['pointerup', 'pointercancel'].forEach(ev => stage.addEventListener(ev, endDrag));
+  stage.addEventListener('pointerenter', () => hovering = true);
+  stage.addEventListener('pointerleave', () => { hovering = false; });
+
+  /* Keyboard Left/Right when hero is visible & case overlay is closed */
+  addEventListener('keydown', (e) => {
+    if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    const caseEl = document.getElementById('case');
+    if (caseEl && caseEl.classList.contains('open')) return;
+    const r = runway.getBoundingClientRect();
+    if (r.bottom < innerHeight * 0.3 || r.top > innerHeight * 0.3) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); stepBy(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); stepBy(-1); }
+  });
+
+  const clamp01 = v => Math.min(1, Math.max(0, v));
+  const smooth = (a, b, x) => { const t = clamp01((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+
+  let inView = true, raf = 0;
+  let lastAutoTick = performance.now() + 2700;
+  function syncMeta(idx) {
+    activeIdx = idx;
+    const p = data[idx];
+    hero.style.setProperty('--gal-ink', p.ink);
+    if (galImp) galImp.textContent = pad2(idx + 1);
+    if (galCount) galCount.textContent = pad2(idx + 1) + ' / ' + pad2(N);
+    if (galCta) galCta.textContent = p.isExternal ? 'View on GitHub ↗' : 'Open case →';
+    ticks.forEach((t, k) => {
+      const on = k === idx;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    cards.forEach((c, k) => {
+      c.classList.toggle('is-active', k === idx);
+      c.setAttribute('tabindex', k === idx ? '0' : '-1');
+    });
+    const fi = document.getElementById('footImp');
+    const fn = document.getElementById('footName');
+    if (fi) fi.textContent = pad2(idx + 1);
+    if (fn) fn.textContent = p.t;
+  }
+
+  function frame(now) {
+    raf = 0;
+    if (!inView || document.hidden) return;
+
+    /* Scroll progress across heroRunway */
+    const r = runway.getBoundingClientRect();
+    const span = Math.max(1, runway.offsetHeight - innerHeight);
+    const hp = reduced ? 0 : clamp01(-r.top / span);
+
+    /* Phase 1 (0..0.72): smooth scroll sweeps showcase arc */
+    scrollBase = smooth(0.0, 0.74, hp) * 5.0;
+
+    /* Gentle auto-advance every 4.8s when idle & not paused */
+    if (!paused && !down && !hovering && !reduced && hp < 0.72) {
+      if (now - lastAutoTick > 4800) {
+        lastAutoTick = now;
+        stepBy(1);
+      }
+    } else {
+      lastAutoTick = now;
+    }
+
+    const desiredPos = scrollBase + userTarget + autoDrift;
+    userOffset += (userTarget - userOffset) * (down ? 0.35 : 0.085);
+    displayPos += (desiredPos - displayPos) * (down ? 0.35 : 0.09);
+
+    /* Phase 2 (0.72..1.0): cinematic portal exit revealing full-screen 3D desk beneath */
+    if (!reduced) {
+      const ex = smooth(0.72, 1.0, hp);
+      if (ex > 0.002) {
+        hero.style.transform = `perspective(1600px) translate3d(0, ${(-ex * 36).toFixed(1)}px, 0) scale(${(1 - ex * 0.095).toFixed(4)}) rotateX(${(ex * 5.5).toFixed(2)}deg)`;
+        hero.style.borderRadius = (ex * 30).toFixed(1) + 'px';
+        hero.style.opacity = (1 - ex * 0.55).toFixed(3);
+      } else {
+        hero.style.transform = '';
+        hero.style.borderRadius = '';
+        hero.style.opacity = '';
+      }
+    }
+
+    /* Position cards on sweeping curved 3D amphitheater arc */
+    const vw = innerWidth;
+    const isMob = vw <= 760;
+    const spacing = isMob ? Math.min(248, vw * 0.70) : Math.min(342, Math.max(248, vw * 0.242));
+    const maxVis = isMob ? 1.35 : 1.95;
+
+    cards.forEach((c, i) => {
+      const d = wrapDelta(i - displayPos);
+      const ad = Math.abs(d);
+      if (ad > maxVis + 0.55) {
+        c.style.opacity = '0';
+        c.style.pointerEvents = 'none';
+        c.style.visibility = 'hidden';
+        return;
+      }
+      c.style.visibility = 'visible';
+      const x = d * spacing * (isMob ? 0.92 : 1.0 - Math.min(0.14, ad * 0.05));
+      const z = (ad < 0.01 ? 72 : 72 - ad * 150);
+      const y = ad * ad * (isMob ? 8 : 13);
+      const ry = Math.max(-44, Math.min(44, -d * 23));
+      const rz = Math.max(-3.5, Math.min(3.5, d * 1.1));
+      const sc = Math.max(0.64, 1.03 - ad * 0.165);
+      const alpha = ad <= maxVis ? Math.max(0, 1 - Math.max(0, ad - 1.15) * 0.56) : 0;
+      c.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) translate(-50%, -50%) rotateY(${ry.toFixed(2)}deg) rotateZ(${rz.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+      c.style.opacity = alpha.toFixed(3);
+      c.style.pointerEvents = alpha > 0.18 ? 'auto' : 'none';
+      c.style.zIndex = String(100 - Math.round(ad * 20));
+      const blurPx = ad > 1.35 ? ((ad - 1.35) * 1.1).toFixed(2) : '0';
+      const bright = Math.max(0.82, 1 - ad * 0.065).toFixed(3);
+      c.style.filter = blurPx !== '0' ? `brightness(${bright}) blur(${blurPx}px)` : `brightness(${bright})`;
+    });
+
+    const curIdx = ((Math.round(displayPos) % N) + N) % N;
+    if (curIdx !== activeIdx) syncMeta(curIdx);
+
+    raf = requestAnimationFrame(frame);
+  }
+
+  new IntersectionObserver(es => es.forEach(e => {
+    inView = e.isIntersecting;
+    if (inView && !document.hidden && !raf) raf = requestAnimationFrame(frame);
+  }), { rootMargin: '120px' }).observe(runway);
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && inView && !raf) raf = requestAnimationFrame(frame);
+  });
+
+  syncMeta(0);
+  raf = requestAnimationFrame(frame);
+})();
+</script>
 
 <!-- AUDIT FIX v10: header/rail/dock overlaps, word spacing, book wording, ordered plates, voids, preview, contact, shelf, modal return -->
 <style>

@@ -1593,3 +1593,5 @@ body::after{opacity:.05!important}#fxGradTrail{opacity:.35!important}
 .hero{min-height:auto}
 </style>
 <script>(()=>{function moveDesk(){const hero=document.querySelector('.hero');const desk=document.querySelector('#fxDeskStage');if(!hero||!desk)return false;if(desk.closest('.deskSection'))return true;const sec=document.createElement('section');sec.className='deskSection';sec.setAttribute('aria-label','Surafel desk scene');hero.after(sec);sec.appendChild(desk);return true}if(!moveDesk()){const mo=new MutationObserver(()=>{if(moveDesk())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),8000)}})();</script>
+
+<style>body:after,body::after{opacity:.04!important}#fxGradTrail{opacity:.14!important}</style>

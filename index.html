@@ -1595,3 +1595,25 @@ body::after{opacity:.05!important}#fxGradTrail{opacity:.35!important}
 <script>(()=>{function moveDesk(){const hero=document.querySelector('.hero');const desk=document.querySelector('#fxDeskStage');if(!hero||!desk)return false;if(desk.closest('.deskSection'))return true;const sec=document.createElement('section');sec.className='deskSection';sec.setAttribute('aria-label','Surafel desk scene');hero.after(sec);sec.appendChild(desk);return true}if(!moveDesk()){const mo=new MutationObserver(()=>{if(moveDesk())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true});setTimeout(()=>mo.disconnect(),8000)}})();</script>
 
 <style>body:after,body::after{opacity:.04!important}#fxGradTrail{opacity:.14!important}</style>
+
+<!-- SURAFEL EXCELLENCE v4: scroll spins museum wall, desk restored, no black -->
+<style>
+.deskBand{background:linear-gradient(180deg,#efe0c4,#f6efe0)!important;color:#211c14!important}
+.deskBand h2{color:#211c14!important;text-shadow:none!important}
+.mHint{font-weight:700}
+</style>
+<script>(()=>{
+/* desk: no black band, keep original scene working */
+document.querySelectorAll('h2').forEach(h=>{if(/ONE DESK/i.test(h.textContent)){const s=h.closest('section');if(s)s.classList.add('deskBand')}});
+const desk=document.querySelector('#fxDeskStage');
+if(desk){setTimeout(()=>dispatchEvent(new Event('resize')),300);const sec=desk.closest('.deskSection');if(sec)sec.addEventListener('pointermove',e=>{if(e.target!==desk&&!desk.contains(e.target))desk.dispatchEvent(new PointerEvent('pointermove',{clientX:e.clientX,clientY:e.clientY,bubbles:true}))})}
+/* hero: page scroll spins the curved wall with momentum */
+const stage=document.querySelector('.museumStage');if(!stage)return;
+const hint=document.querySelector('.mHint');if(hint)hint.textContent='Scroll to spin the wall \u00b7 Drag to glide \u00b7 Click a project to open it';
+let pending=0,applying=false,lastY=scrollY;
+function apply(){if(Math.abs(pending)<1){applying=false;return}applying=true;const step=Math.max(-90,Math.min(90,pending*.16));pending-=step;
+try{stage.dispatchEvent(new PointerEvent('pointerdown',{clientX:1200,clientY:400,pointerId:99,bubbles:true}));stage.dispatchEvent(new PointerEvent('pointermove',{clientX:1200-step*3,clientY:400,pointerId:99,bubbles:true}));stage.dispatchEvent(new PointerEvent('pointerup',{clientX:1200-step*3,clientY:400,pointerId:99,bubbles:true}))}catch(e){}
+requestAnimationFrame(apply)}
+addEventListener('scroll',()=>{const dy=scrollY-lastY;lastY=scrollY;const r=stage.getBoundingClientRect();if(r.bottom>-200&&r.top<innerHeight+400){pending+=dy;if(!applying)apply()}},{passive:true});
+addEventListener('wheel',e=>{const r=stage.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){pending+=e.deltaY*.55;if(!applying)apply()}},{passive:true});
+})();</script>

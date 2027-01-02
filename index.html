@@ -1625,3 +1625,44 @@ addEventListener('wheel',e=>{const r=stage.getBoundingClientRect();if(r.bottom>0
 <style>.deskBand div{background:linear-gradient(180deg,#efe0c4,#f6efe0)!important}.deskBand::before,.deskBand::after{background:#f3e9d4!important}</style>
 
 <script>(()=>{function fix(){document.querySelectorAll('h2').forEach(h=>{if(!/ONE DESK/i.test(h.textContent))return;let el=h;for(let i=0;i<0&&el;i++){el.style.setProperty('background','linear-gradient(180deg,#efe0c4,#f6efe0)','important');el.querySelectorAll(':scope > div').forEach(d=>d.style.setProperty('background','linear-gradient(180deg,#efe0c4,#f6efe0)','important'));el=el.parentElement}h.style.setProperty('color','#211c14','important')})}fix();setTimeout(fix,700);setTimeout(fix,2500)})();</script>
+
+<!-- AUDIT FIX v10: header/rail/dock overlaps, word spacing, book wording, ordered plates, voids, preview, contact, shelf, modal return -->
+<style>
+header{background:rgba(244,239,227,.94)!important;mix-blend-mode:normal!important;color:#171512!important;padding-right:66px!important;backdrop-filter:blur(10px);z-index:350!important;border-bottom:2px solid #171512!important}
+header .logo,header nav a,header .mono{color:#171512!important}
+#rail{background:rgba(244,239,227,.92)!important;mix-blend-mode:normal!important;color:#171512!important;z-index:349!important}
+#railTrack{background:#17151233!important}
+.fxWord{margin-right:.24em}.fxWord:last-child{margin-right:0}
+h2 em,h1 em{margin-left:.14em}.manifesto .fxFill{margin-right:.3em}
+#fxIntroSub,#fxIntroHint,#fxIntroPct{color:#171512!important}#fxIntroName span:last-child{color:#171512!important}
+#fxToast{top:auto!important;bottom:88px!important}
+body::after{opacity:.025!important}#fxGradTrail{opacity:.1!important}
+.museumStage{height:min(500px,58vh)!important}.mCaption{margin-top:4px}
+.masonry{columns:auto!important;display:grid!important;grid-template-columns:1fr 1fr;gap:38px}
+.masonry .card{margin:0!important}#windows-agent{grid-column:1/-1}
+@media(max-width:860px){.masonry{grid-template-columns:1fr}}
+.press{height:150vh!important}.pinPhoto{height:145vh!important}.finaleWrap{height:135vh!important}
+.row{padding-right:116px!important}
+#fxPreview{height:auto!important;min-height:190px}#fxPreview b{white-space:normal!important;line-height:1.15!important;font-size:26px!important;overflow-wrap:anywhere}
+.sheetCard{min-height:300px!important;padding-right:10vw!important}
+.toyStage{justify-items:center!important}#inkStage b,#typeSpecimen{margin:auto!important;text-align:center!important}.toy p .mono{font-size:13px!important}
+.contact{padding-bottom:170px!important}form{max-width:1120px!important}form input{min-width:0!important}
+#fName{width:min(340px,62vw)!important}#fAbout{width:min(560px,82vw)!important}#fEmail{width:min(480px,78vw)!important}
+.shelf{height:470px!important}.spine b{font-size:clamp(15px,1.35vw,22px)!important;max-height:calc(100% - 34px);overflow:hidden}
+footer{padding-bottom:120px!important}
+#case{z-index:450!important}body.case-open #fxDock,body.case-open #fxHud,body.case-open #fxDots,body.case-open #fxLabel{display:none!important}
+.jCard p:first-of-type::first-letter,.caseGrid .prose p:first-of-type::first-letter{margin-right:12px!important}
+.studio .portrait b{bottom:4px!important}
+#fxDeskHead b{word-spacing:.16em}
+.ghost{right:52px!important}.stamp{right:12vw!important}
+#fxDock{right:58px!important}#fxDots{right:56px!important}#topBtn{right:64px!important}
+.price .fee small{margin-right:14px}
+</style>
+<script>(()=>{
+const reps=[[/WELCOME TO THE BOOK OF SURAFEL/g,"WELCOME TO SURAFEL'S WALL"],[/BACK TO THE BOOK/g,'BACK TO THE WALL'],[/KEYS OF THE BOOK/g,'KEYS'],[/THE BOOK STILL READS/g,'THE WALL STILL SPINS'],[/The book you are reading/g,'The portfolio you are exploring'],[/every entry in this book/g,'every entry on this wall'],[/This book runs/g,'This wall runs'],[/Open the book/g,'Open the work'],[/Riffle the book/g,'Riffle the wall']];
+const clean=()=>{const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const p=n.parentElement;if(!p||/SCRIPT|STYLE/.test(p.tagName))continue;let v=n.nodeValue;reps.forEach(r=>v=v.replace(r[0],r[1]));if(v!==n.nodeValue)n.nodeValue=v}};
+clean();let t=0;const iv=setInterval(()=>{clean();if(++t>20)clearInterval(iv)},700);
+let savedY=null;document.addEventListener('click',e=>{if(e.target.closest('.row,.card,.spine'))savedY=scrollY},true);
+const cc=document.getElementById('caseClose');if(cc)cc.addEventListener('click',()=>{if(savedY!==null)setTimeout(()=>scrollTo(0,savedY),80)});
+document.querySelectorAll('nav a').forEach(a=>{const orig=a.textContent;a.addEventListener('pointerleave',()=>setTimeout(()=>{a.textContent=orig},650))});
+})();</script>
